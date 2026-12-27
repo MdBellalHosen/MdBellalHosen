@@ -61,8 +61,12 @@ I build software for the places around me: the city's buses, a shoe showroom, a 
   <img src="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/growth-light.svg" width="100%" alt="Line chart: my contributions adding up over 12 months">
 </picture>
 
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/languages-dark.svg"><img src="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/languages-light.svg" width="419" alt="Pie chart: the languages in my public repositories"></picture>
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/projects-dark.svg"><img src="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/projects-light.svg" width="419" alt="Bar chart: my commits by project"></picture>
+<picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/split-phone-dark.svg">
+  <source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/split-phone-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/split-dark.svg">
+  <img src="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/split-light.svg" width="100%" alt="Pie chart of the languages in my public repositories, and bar chart of my commits by project">
+</picture>
 
 <picture>
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/bus-phone-dark.svg">
