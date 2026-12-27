@@ -3,11 +3,45 @@
   <img src="assets/hero-light.svg" width="100%" alt="Md. Bellal Hosen, over a map of Dhaka's bus routes">
 </picture>
 
-<sub>The map is real: 182 Dhaka bus routes from my project <a href="https://github.com/MdBellalHosen/BusKothay">BusKothay</a>. Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors.</sub>
+<p>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/typing-dark.svg"><img src="assets/typing-light.svg" width="100%" alt="Full stack developer in Dhaka. Next.js on the web, FastAPI on the server. Kotlin and Flutter on the phone. Software that speaks Bangla and English."></picture>
+</p>
 
-I'm a full stack developer in Dhaka and a CSE student at East West University. I build software for the places around me: the city's buses, a shoe showroom, a solar company's accounts desk. Most of it works in both Bangla and English.
+<p>
+  <a href="https://mdbellalhosen.github.io/Portfolio/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/button-portfolio-dark.svg"><img src="assets/button-portfolio-light.svg" height="40" alt="Portfolio"></picture></a>&nbsp;
+  <a href="https://mdbellalhosen.github.io/Portfolio/resume.html"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/button-resume-dark.svg"><img src="assets/button-resume-light.svg" height="40" alt="Resume"></picture></a>&nbsp;
+  <a href="mailto:bellalm546@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/button-email-dark.svg"><img src="assets/button-email-light.svg" height="40" alt="Email me"></picture></a>
+</p>
 
-**[Portfolio](https://mdbellalhosen.github.io/Portfolio/)** &nbsp;&nbsp; **[Resume](https://mdbellalhosen.github.io/Portfolio/resume.html)** &nbsp;&nbsp; **[bellalm546@gmail.com](mailto:bellalm546@gmail.com)**
+## About me
+
+I build software for the places around me: the city's buses, a shoe showroom, a solar company's accounts desk.
+
+- 🎓 Computer science student at East West University
+- 🚌 Final-year project: [BusKothay](https://github.com/MdBellalHosen/BusKothay), live bus tracking for Dhaka
+- 🔭 Building now: [Prime Gallery](https://github.com/MdBellalHosen/prime-gallery-erp) and [Exclusive Solutions ERP](https://github.com/MdBellalHosen/exclusive-solutions-erp)
+- 🗣️ Most of my apps work in both Bangla and English
+
+## Tech stack
+
+<table>
+  <tr>
+    <td><b>Web</b></td>
+    <td><picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=ts,nextjs,react,tailwind,vite,threejs&theme=dark"><img src="https://skillicons.dev/icons?i=ts,nextjs,react,tailwind,vite,threejs&theme=light" height="40" alt="TypeScript, Next.js, React, Tailwind CSS, Vite, Three.js"></picture></td>
+  </tr>
+  <tr>
+    <td><b>Server and data</b></td>
+    <td><picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=py,fastapi,php,postgres,prisma,mysql,supabase&theme=dark"><img src="https://skillicons.dev/icons?i=py,fastapi,php,postgres,prisma,mysql,supabase&theme=light" height="40" alt="Python, FastAPI, PHP, PostgreSQL, Prisma, MySQL, Supabase"></picture></td>
+  </tr>
+  <tr>
+    <td><b>Mobile</b></td>
+    <td><picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=kotlin,flutter,dart&theme=dark"><img src="https://skillicons.dev/icons?i=kotlin,flutter,dart&theme=light" height="40" alt="Kotlin, Flutter, Dart"></picture></td>
+  </tr>
+  <tr>
+    <td><b>Testing and delivery</b></td>
+    <td><picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=vitest,docker,githubactions,vercel,git&theme=dark"><img src="https://skillicons.dev/icons?i=vitest,docker,githubactions,vercel,git&theme=light" height="40" alt="Vitest, Docker, GitHub Actions, Vercel, Git"></picture></td>
+  </tr>
+</table>
 
 ## Projects
 
@@ -70,12 +104,13 @@ I'm a full stack developer in Dhaka and a CSE student at East West University. I
 - [Attendify](https://github.com/MdBellalHosen/Attendance_System): attendance for admins, teachers and students, in PHP and MySQL
 - [To-Do List](https://github.com/MdBellalHosen/To-Do-List): tasks with priorities and due dates in a single HTML file ([open it](https://mdbellalhosen.github.io/To-Do-List/))
 
-## What I work with
+## On GitHub
 
-| | Tools | Used in |
-|---|---|---|
-| Web | TypeScript, Next.js, React, Tailwind CSS | Exclusive Solutions ERP, Prime Gallery, MoneRakho |
-| Server | Python, FastAPI, PHP | BusKothay, ALLEN AI, Attendify |
-| Data | PostgreSQL, Prisma, MySQL | Exclusive Solutions ERP, Prime Gallery, Attendify |
-| Mobile | Kotlin with Jetpack Compose, Flutter | BusKothay, ALLEN AI |
-| Testing and delivery | Vitest, Playwright, Docker, GitHub Actions | Prime Gallery, BusKothay |
+<p align="center">
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/stats-dark.svg"><img src="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/stats-light.svg" width="49%" alt="My contributions, commits, pull requests and public repositories"></picture>
+  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/languages-dark.svg"><img src="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/languages-light.svg" width="49%" alt="The languages in my public repositories"></picture>
+</p>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/bus-dark.svg"><img src="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/bus-light.svg" width="100%" alt="My contributions over the last year, with a bus calling at each active day"></picture>
+
+<sub>The map at the top is real: 182 Dhaka bus routes from <a href="https://github.com/MdBellalHosen/BusKothay">BusKothay</a>. Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors. The activity pictures redraw themselves every day.</sub>
