@@ -179,6 +179,11 @@
     <td>Reads facial expressions in the browser, and the video never leaves your device. <a href="https://face-detction.vercel.app">Open it</a></td>
   </tr>
   <tr>
+    <td><picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=html&theme=dark"><img src="https://skillicons.dev/icons?i=html&theme=light" width="36" alt="html"></picture></td>
+    <td><a href="https://github.com/MdBellalHosen/To-Do-List"><b>To-Do List</b></a></td>
+    <td>Tasks with priorities and due dates, in a single HTML file. <a href="https://mdbellalhosen.github.io/To-Do-List/">Open it</a></td>
+  </tr>
+  <tr>
     <td><picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=php&theme=dark"><img src="https://skillicons.dev/icons?i=php&theme=light" width="36" alt="php"></picture></td>
     <td><a href="https://github.com/MdBellalHosen/pawverse"><b>PawVerse</b></a></td>
     <td>Pet care and marketplace platform, a course project at East West University.</td>
