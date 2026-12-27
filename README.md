@@ -15,37 +15,76 @@
   <a href="https://www.facebook.com/allen.ahmed.989131"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/button-facebook-dark.svg"><img src="assets/button-facebook-light.svg" height="40" alt="Facebook"></picture></a>
 </p>
 
-## About me
+## 👋 About me
 
-I build software for the places around me: the city's buses, a shoe showroom, a solar company's accounts desk.
+<img src="assets/desk.svg" align="right" width="390" alt="A developer at a desk at night, with Dhaka bus routes on one screen and code on the other">
 
-- 🎓 Computer science student at East West University
-- 🚌 Final-year project: [BusKothay](https://github.com/MdBellalHosen/BusKothay), live bus tracking for Dhaka
-- 🔭 Building now: [Prime Gallery](https://github.com/MdBellalHosen/prime-gallery-erp) and [Exclusive Solutions ERP](https://github.com/MdBellalHosen/exclusive-solutions-erp)
-- 🗣️ Most of my apps work in both Bangla and English
+**Full stack developer** and computer science student at East West University, Dhaka
 
-## Tech stack
+🚀 **My philosophy:** start from a real place, like a bus stop, a shoe shop or an accounts desk, and build what the people there need.
 
-<table>
-  <tr>
-    <td><b>Web</b></td>
-    <td><picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=ts,nextjs,react,tailwind,vite,threejs&theme=dark"><img src="https://skillicons.dev/icons?i=ts,nextjs,react,tailwind,vite,threejs&theme=light" height="40" alt="TypeScript, Next.js, React, Tailwind CSS, Vite, Three.js"></picture></td>
-  </tr>
-  <tr>
-    <td><b>Server and data</b></td>
-    <td><picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=py,fastapi,php,postgres,prisma,mysql,supabase&theme=dark"><img src="https://skillicons.dev/icons?i=py,fastapi,php,postgres,prisma,mysql,supabase&theme=light" height="40" alt="Python, FastAPI, PHP, PostgreSQL, Prisma, MySQL, Supabase"></picture></td>
-  </tr>
-  <tr>
-    <td><b>Mobile</b></td>
-    <td><picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=kotlin,flutter,dart&theme=dark"><img src="https://skillicons.dev/icons?i=kotlin,flutter,dart&theme=light" height="40" alt="Kotlin, Flutter, Dart"></picture></td>
-  </tr>
-  <tr>
-    <td><b>Testing and delivery</b></td>
-    <td><picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=vitest,docker,githubactions,vercel,git&theme=dark"><img src="https://skillicons.dev/icons?i=vitest,docker,githubactions,vercel,git&theme=light" height="40" alt="Vitest, Docker, GitHub Actions, Vercel, Git"></picture></td>
-  </tr>
-</table>
+💼 **What I build:**
 
-## Projects
+- 🚌 **Transport**: [BusKothay](https://github.com/MdBellalHosen/BusKothay) follows Dhaka's local buses on 182 routes, with no hardware on the bus
+- 👟 **Retail**: [Prime Gallery](https://github.com/MdBellalHosen/prime-gallery-erp), billing and stock for a shoe showroom
+- 📒 **Accounting**: [Exclusive Solutions](https://github.com/MdBellalHosen/exclusive-solutions-erp), double-entry accounts for a solar company
+- 🎓 **Education**: [Deutsch A1](https://github.com/MdBellalHosen/German-A1), a free 30-day German course for Bangla speakers
+- 🎙️ **Voice**: [Mira](https://github.com/MdBellalHosen/Ai-Agent) and [ALLEN AI](https://github.com/MdBellalHosen/Allen_Ai) take commands in Bangla and English
+
+🔧 **Current focus:**
+
+- 🗺️ **Final-year project**: live bus tracking and arrival times in BusKothay
+- 🏪 **Business software**: the selling counter, stock and accounts in my two ERPs
+- 🧪 **Automated tests**: my larger projects test themselves on every push
+- 🤖 **Useful AI**: assistants that do the task, and ask before anything risky
+
+💡 **What drives me:**
+
+- 🗣️ **Bangla first**: people should be able to type and speak the way they already do
+- 🔒 **Safety**: ALLEN AI stays out of bank apps, and Mira asks before it deletes or sends
+- 📱 **Phones first**: BusKothay and MoneRakho install on a phone and open like an app
+- 🌱 **Learning by building**: Kotlin for bus tracking, Flutter for voice, Next.js for the shop
+
+<br clear="both">
+
+## 🛠️ Tech stack and expertise
+
+### 🎨 Frontend
+
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=ts,js,react,nextjs,tailwind,vite,html,css,threejs&theme=dark"><img src="https://skillicons.dev/icons?i=ts,js,react,nextjs,tailwind,vite,html,css,threejs&theme=light" height="44" alt="TypeScript, JavaScript, React, Next.js, Tailwind CSS, Vite, HTML, CSS, Three.js"></picture></p>
+
+**Core:** TypeScript, JavaScript, React, Next.js<br>
+**Styling and UI:** Tailwind CSS, Radix UI, Motion, Three.js<br>
+**Two languages:** Bangla and English interfaces with next-intl
+
+### ⚙️ Backend and data
+
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=py,fastapi,nodejs,php,postgres,mysql,prisma,supabase,redis&theme=dark"><img src="https://skillicons.dev/icons?i=py,fastapi,nodejs,php,postgres,mysql,prisma,supabase,redis&theme=light" height="44" alt="Python, FastAPI, Node.js, PHP, PostgreSQL, MySQL, Prisma, Supabase, Redis"></picture></p>
+
+**Servers:** FastAPI, Next.js on Node.js, PHP<br>
+**Databases:** PostgreSQL, MySQL, Supabase, Redis<br>
+**Data and login:** Prisma, Zod, Better Auth with passkeys
+
+### 📱 Mobile
+
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=kotlin,flutter,dart&theme=dark"><img src="https://skillicons.dev/icons?i=kotlin,flutter,dart&theme=light" height="44" alt="Kotlin, Flutter, Dart"></picture></p>
+
+**Android:** Kotlin, Flutter<br>
+**On the Home Screen:** web apps that install on iPhone and Android, with push notifications
+
+### 🔧 Testing, DevOps and tools
+
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=git,github,githubactions,docker,vercel,vitest&theme=dark"><img src="https://skillicons.dev/icons?i=git,github,githubactions,docker,vercel,vitest&theme=light" height="44" alt="Git, GitHub, GitHub Actions, Docker, Vercel, Vitest"></picture></p>
+
+**Tests:** Vitest, Playwright, pytest<br>
+**Delivery:** GitHub Actions, Docker, Vercel, Render
+
+### 📊 Currently exploring
+
+**AI and voice:** Gemini, Groq, Ollama, offline speech with Vosk<br>
+**Machine learning:** scikit-learn for spotting bus rides, face-api for reading expressions
+
+## 🚀 Projects
 
 <table>
   <tr>
@@ -106,7 +145,7 @@ I build software for the places around me: the city's buses, a shoe showroom, a 
 - [Attendify](https://github.com/MdBellalHosen/Attendance_System): attendance for admins, teachers and students, in PHP and MySQL
 - [To-Do List](https://github.com/MdBellalHosen/To-Do-List): tasks with priorities and due dates in a single HTML file ([open it](https://mdbellalhosen.github.io/To-Do-List/))
 
-## Latest work
+## 🚏 Latest work
 
 <picture>
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/board-phone-dark.svg">
@@ -115,20 +154,27 @@ I build software for the places around me: the city's buses, a shoe showroom, a 
   <img src="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/board-light.svg" width="100%" alt="A departure board with the last change in each of my projects">
 </picture>
 
-## GitHub activity
+## 📈 GitHub analytics
 
 <picture>
   <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/numbers-phone-dark.svg">
   <source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/numbers-phone-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/numbers-dark.svg">
-  <img src="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/numbers-light.svg" width="100%" alt="My contributions, commits, pull requests and public repositories">
+  <img src="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/numbers-light.svg" width="100%" alt="My commits, pull requests, public repositories and active days in the last 12 months">
 </picture>
 
 <picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/growth-phone-dark.svg">
-  <source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/growth-phone-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/growth-dark.svg">
-  <img src="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/growth-light.svg" width="100%" alt="Line chart: my contributions adding up over 12 months">
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/streak-phone-dark.svg">
+  <source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/streak-phone-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/streak-dark.svg">
+  <img src="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/streak-light.svg" width="100%" alt="My contributions, current streak and longest streak">
+</picture>
+
+<picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/month-phone-dark.svg">
+  <source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/month-phone-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/month-dark.svg">
+  <img src="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/month-light.svg" width="100%" alt="Line graph of my contributions on each of the last 31 days">
 </picture>
 
 <picture>
@@ -136,6 +182,13 @@ I build software for the places around me: the city's buses, a shoe showroom, a 
   <source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/split-phone-light.svg">
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/split-dark.svg">
   <img src="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/split-light.svg" width="100%" alt="Pie chart of the languages in my public repositories, and bar chart of my commits by project">
+</picture>
+
+<picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/growth-phone-dark.svg">
+  <source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/growth-phone-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/growth-dark.svg">
+  <img src="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/growth-light.svg" width="100%" alt="Line chart: my contributions adding up over 12 months">
 </picture>
 
 <picture>
@@ -152,12 +205,44 @@ I build software for the places around me: the city's buses, a shoe showroom, a 
   <img src="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/clock-light.svg" width="100%" alt="When I code, by hour and by day of the week, in Dhaka time">
 </picture>
 
-## Let's talk
+## 🏆 Achievements and contributions
+
+<picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/profile-phone-dark.svg">
+  <source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/profile-phone-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/profile-dark.svg">
+  <img src="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/profile-light.svg" width="100%" alt="My GitHub details, and my contributions month by month">
+</picture>
+
+🏅 **GitHub badges:** [Pull Shark, Quickdraw and YOLO](https://github.com/MdBellalHosen?tab=achievements)
+
+### 🌟 Open for everyone
+
+- 🚌 [BusKothay](https://github.com/MdBellalHosen/BusKothay): open source under the MIT license, with an Android app to [download](https://github.com/MdBellalHosen/BusKothay/releases)
+- 🇩🇪 [Deutsch A1 in 30 Tagen](https://mdbellalhosen.github.io/German-A1/): 663 words with audio, free and with nothing to install
+- 😊 [MoodCam](https://face-detction.vercel.app): reads expressions in the browser, and the video never leaves your device
+
+## 💙 Support my work
+
+A star helps other people find these projects, and a bug report helps me fix them.
+
+- ⭐ Star [BusKothay](https://github.com/MdBellalHosen/BusKothay) or [Deutsch A1](https://github.com/MdBellalHosen/German-A1)
+- 🐛 Something broken? [Open an issue](https://github.com/MdBellalHosen/BusKothay/issues)
+- 💬 Know a bus route that is missing or wrong? Tell me below
+
+## 💬 Let's talk
 
 Have a project in mind, or a question about one of mine? Write in Bangla or English.
 
 - ✉️ [bellalm546@gmail.com](mailto:bellalm546@gmail.com)
 - 💼 [LinkedIn](https://www.linkedin.com/in/allen-ahmed-26618528b/) and [Facebook](https://www.facebook.com/allen.ahmed.989131)
 - 🕗 Dhaka, Bangladesh (GMT+6)
+
+<picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/road-phone-dark.svg">
+  <source media="(max-width: 640px)" srcset="assets/road-phone-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/road-dark.svg">
+  <img src="assets/road-light.svg" width="100%" alt="Thanks for stopping by. Next stop: your idea">
+</picture>
 
 <sub>The map at the top is real: 182 Dhaka bus routes from <a href="https://github.com/MdBellalHosen/BusKothay">BusKothay</a>. Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors. The charts redraw themselves every day.</sub>
