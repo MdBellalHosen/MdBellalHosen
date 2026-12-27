@@ -24,19 +24,6 @@ I build software for the places around me: the city's buses, a shoe showroom, a 
 - 🔭 Building now: [Prime Gallery](https://github.com/MdBellalHosen/prime-gallery-erp) and [Exclusive Solutions ERP](https://github.com/MdBellalHosen/exclusive-solutions-erp)
 - 🗣️ Most of my apps work in both Bangla and English
 
-## Say it in Bangla
-
-Phrases my apps understand, and what each app does with them.
-
-<picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/say-phone-dark.svg">
-  <source media="(max-width: 640px)" srcset="assets/say-phone-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="assets/say-dark.svg">
-  <img src="assets/say-light.svg" width="100%" alt="রমজান finds the bus in BusKothay, however it is spelled. পরশু রাত ৮টায় খেলা saves a match for the day after tomorrow at 8 PM in MoneRakho. An equation followed by সমাধান করো is solved step by step by Mira. টর্চ জ্বালাও switches on the flashlight in ALLEN AI. বিকাশে ৫০০০ টাকা পাঠাও is refused by ALLEN AI, which leaves money, PINs and OTPs to you.">
-</picture>
-
-The code behind them: [BusKothay](https://github.com/MdBellalHosen/BusKothay), [MoneRakho](https://github.com/MdBellalHosen/MoneRakho), [Mira](https://github.com/MdBellalHosen/Ai-Agent), [ALLEN AI](https://github.com/MdBellalHosen/Allen_Ai)
-
 ## Tech stack
 
 <table>
