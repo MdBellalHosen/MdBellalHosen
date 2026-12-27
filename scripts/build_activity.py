@@ -30,13 +30,14 @@ THEMES = {
 SLOTS = {"TypeScript": 0, "HTML": 1, "PHP": 2, "Python": 3, "JavaScript": 4}
 STILL = "@media (prefers-reduced-motion:reduce){*{animation:none!important}}"
 LEVELS = {"NONE": 0, "FIRST_QUARTILE": 1, "SECOND_QUARTILE": 2, "THIRD_QUARTILE": 3, "FOURTH_QUARTILE": 4}
-QUERY = """query($login:String!,$id:ID!){user(login:$login){login
+QUERY = """query($login:String!,$id:ID!){user(login:$login){login name createdAt
   contributionsCollection{totalCommitContributions totalPullRequestContributions
     commitContributionsByRepository(maxRepositories:100){repository{name owner{login}} contributions{totalCount}}
     contributionCalendar{totalContributions weeks{contributionDays{date weekday contributionCount contributionLevel}}}}
   repositories(first:100,ownerAffiliations:OWNER,isFork:false,privacy:PUBLIC){totalCount
     nodes{name languages(first:20,orderBy:{field:SIZE,direction:DESC}){edges{size node{name color}}}
       defaultBranchRef{target{... on Commit{history(first:100,author:{id:$id}){nodes{message authoredDate}}}}}}}}}"""
+EMAIL = "bellalm546@gmail.com"
 DHAKA = dt.timezone(dt.timedelta(hours=6))
 NAMES = {"prime-gallery-erp": "Prime Gallery", "exclusive-solutions-erp": "Exclusive Solutions", "German-A1": "Deutsch A1", "Ai-Agent": "Mira",
          "Allen_Ai": "ALLEN AI", "moodcam": "MoodCam", "pawverse": "PawVerse", "Attendance_System": "Attendify", "To-Do-List": "To-Do List"}
@@ -127,11 +128,21 @@ def calendar(user):
     return user["contributionsCollection"]["contributionCalendar"]
 
 
+def all_days(user):
+    """The last 12 months, one entry a day, oldest first."""
+    return [d for w in calendar(user)["weeks"] for d in w["contributionDays"]]
+
+
+def nice(day, year=False):
+    day = dt.date.fromisoformat(day[:10]) if isinstance(day, str) else day
+    return f"{day.day} {day:%b}" + (f" {day.year}" if year else "")
+
+
 def numbers(user, t, small=False):
     """Four headline figures: one row on a computer, two by two on a phone."""
     c = user["contributionsCollection"]
-    tiles = [("Contributions", calendar(user)["totalContributions"]), ("Commits", c["totalCommitContributions"]),
-             ("Pull requests", c["totalPullRequestContributions"]), ("Public repositories", user["repositories"]["totalCount"])]
+    tiles = [("Commits", c["totalCommitContributions"]), ("Pull requests", c["totalPullRequestContributions"]),
+             ("Public repositories", user["repositories"]["totalCount"]), ("Active days", sum(d["contributionCount"] > 0 for d in all_days(user)))]
     per = 2 if small else 4
     w, h = (420, 196) if small else (860, 104)
     cw, rows = w / per, 4 // per
@@ -145,6 +156,120 @@ def numbers(user, t, small=False):
     if small:
         out += f'<path d="M24 {ch:g}H{w - 24}" stroke="{t["line"]}"/>'
     return svg(w, h, "Last 12 months: " + ", ".join(f"{a} {b}" for a, b in tiles), out)
+
+
+def runs(days):
+    """Every streak as (first index, last index)."""
+    out, start = [], None
+    for i, d in enumerate(days + [{"contributionCount": 0}]):
+        if d["contributionCount"] and start is None:
+            start = i
+        if not d["contributionCount"] and start is not None:
+            out.append((start, i - 1))
+            start = None
+    return out
+
+
+def streak(user, t, small=False):
+    """Total, current streak in a ring, longest streak. A day still in progress does not end the current streak."""
+    days = all_days(user)
+    found = runs(days)
+    now = found[-1] if found and found[-1][1] >= len(days) - 2 else None
+    best = max(found, key=lambda r: (r[1] - r[0], r[0])) if found else None
+    size = lambda r: r[1] - r[0] + 1 if r else 0
+    span = lambda r: "Starts with the next one" if not r else nice(days[r[0]]["date"]) + ("" if r[0] == r[1] else f" to {nice(days[r[1]]['date'])}")
+    count = lambda n: f"{n:,} day" + ("" if n == 1 else "s")
+    w, h = (420, 186) if small else (860, 204)
+    col, big, mid, low = (140, 30, 14, 12.5) if small else (w / 3, 40, 18, 15)
+    y = 82 if small else 88
+    since = max(user["createdAt"][:10], days[0]["date"])
+    out = f'<rect x=".5" y=".5" width="{w - 1}" height="{h - 1}" rx="6" fill="none" stroke="{t["line"]}"/>'
+    for x in (col, 2 * col):
+        out += f'<path d="M{x:g} 28V{h - 28}" stroke="{t["line"]}"/>'
+    for i, (value, name, note) in enumerate(((f"{calendar(user)['totalContributions']:,}", "Contributions", f"Since {nice(since, True)}"),
+                                             (f"{size(now)}", "Current streak", span(now)), (f"{size(best)}", "Longest streak", span(best)))):
+        x = col * (i + .5)
+        out += (text(value, x, y + big * .3, big, t["ink"], "b", "middle") + text(name, x, y + (54 if small else 62), mid, t["blue"] if i == 1 else t["ink"], "b", "middle")
+                + text(note, x, y + (76 if small else 88), low, t["mute"], "r", "middle"))
+    x, r = col * 1.5, 34 if small else 42
+    out += (f'<circle class="ring" cx="{x:g}" cy="{y}" r="{r}" pathLength="1" fill="none" stroke="{t["blue"]}" stroke-width="5" transform="rotate(-90 {x:g} {y})"/>'
+            f'<circle cx="{x:g}" cy="{y - r}" r="14" fill="{t["glass"]}"/>'
+            f'<path class="fire" transform="translate({x:g} {y - r + 1})" d="M0-15c1 5 8 8 8 16a8 8 0 0 1-16 0c0-3 1.500-5 3-7 .5 2 1.500 3 2.500 3C-3-7-1-11 0-15z" fill="{t["series"][1]}"/>')
+    css = ("<style>.ring{animation:ring 1.6s ease-out backwards}@keyframes ring{from{stroke-dasharray:1 1;stroke-dashoffset:1}to{stroke-dasharray:1 1;stroke-dashoffset:0}}"
+           ".fire{transform-box:fill-box;animation:fire 1.8s ease-in-out infinite alternate}@keyframes fire{from{opacity:.75}to{opacity:1}}" + STILL + "</style>")
+    return svg(w, h, f"{calendar(user)['totalContributions']} contributions since {nice(since, True)}. Current streak {count(size(now))}. Longest streak {count(size(best))}", css + out)
+
+
+def scale(most):
+    """A round step and top for an axis of about five lines."""
+    step = next(k * 10 ** e for e in range(9) for k in (1, 2, 5) if max(most, 1) / (k * 10 ** e) <= 5)
+    return step, step * math.ceil(max(most, 1) / step)
+
+
+def month(user, t, small=False):
+    """Line graph: contributions on each of the last 31 days."""
+    days = all_days(user)[-31:]
+    counts = [d["contributionCount"] for d in days]
+    w, h = (420, 300) if small else (860, 300)
+    left, right, top, foot = 54, w - 28, 84, h - 46
+    step, high = scale(max(counts) * 1.05)
+    px = lambda i: left + (right - left) * i / (len(days) - 1)
+    py = lambda v: foot - (foot - top) * v / high
+    out = card(w, h, t, "My contributions, last 31 days")
+    for v in range(0, high + 1, step):
+        out += (f'<path d="M{left} {py(v):.1f}H{right}" stroke="{t["line"] if v == 0 else t["grid"]}"/>'
+                + text(f"{v:,}", left - 12, py(v) + 5, 15, t["mute"], "r", "end"))
+    for i in range(len(days) - 1, -1, -6 if small else -3):
+        out += text(nice(days[i]["date"]), px(i), foot + 25, 14, t["mute"], "r", "end" if i == len(days) - 1 else "middle")
+    line = "M" + "L".join(f"{px(i):.1f} {py(v):.1f}" for i, v in enumerate(counts))
+    out += (f'<path class="wash" d="{line}V{foot}H{left}Z" fill="{t["blue"]}" opacity=".12"/>'
+            f'<path class="draw" pathLength="1" d="{line}" fill="none" stroke="{t["blue"]}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>')
+    out += "".join(f'<circle cx="{px(i):.1f}" cy="{py(v):.1f}" r="{3.5 if small else 4.5}" fill="{t["blue"]}" stroke="{t["glass"]}" stroke-width="1.5"/>' for i, v in enumerate(counts))
+    peak = max(range(len(days)), key=lambda i: counts[i])
+    if counts[peak]:
+        out += halo(t, f"{counts[peak]} on {nice(days[peak]['date'])}", min(max(px(peak), left + 60), right - 60), py(counts[peak]) - 13, 16, t["ink"], "b", "middle")
+    css = ("<style>.draw{animation:draw 1.8s ease-out backwards}.wash{animation:wash 1.8s ease-in backwards}"
+           "@keyframes draw{from{stroke-dasharray:1 1;stroke-dashoffset:1}to{stroke-dasharray:1 1;stroke-dashoffset:0}}@keyframes wash{from{opacity:0}}" + STILL + "</style>")
+    return svg(w, h, f"Line graph: {sum(counts)} contributions in the last 31 days, the most on {nice(days[peak]['date'])} with {counts[peak]}", css + out)
+
+
+def profile(user, t, small=False):
+    """Who I am on GitHub in four lines, beside my contributions month by month."""
+    months = {}
+    for d in all_days(user):
+        months[d["date"][:7]] = months.get(d["date"][:7], 0) + d["contributionCount"]
+    keys = sorted(months)[-12:]
+    values = [months[k] for k in keys]
+    w, h = (420, 440) if small else (860, 270)
+    joined = dt.date.fromisoformat(user["createdAt"][:10])
+    rows = [("M5 3v18l7-5 7 5V3z", f"{calendar(user)['totalContributions']:,} contributions in the last year"),
+            ("M4 5h6l2 2h8v12H4z", f"{user['repositories']['totalCount']} public repositories"),
+            ("M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 3", f"Joined GitHub in {joined:%B} {joined.year}"),
+            ("M3 6h18v12H3zM3 6l9 7 9-7", EMAIL)]
+    out = card(w, h, t, user["name"] or user["login"])
+    for i, (icon, line) in enumerate(rows):
+        y = 66 + i * 34
+        out += (f'<path transform="translate(24 {y}) scale(.85)" d="{icon}" fill="none" stroke="{t["blue"]}" stroke-width="2.200" stroke-linejoin="round" stroke-linecap="round"/>'
+                + text(line, 56, y + 15.5, 17, t["ink"]))
+    left, right, top, foot = (64, w - 30, 250, h - 46) if small else (440, w - 30, 70, h - 46)
+    step, high = scale(max(values) * 1.02)
+    px = lambda i: left + (right - left) * i / max(len(values) - 1, 1)
+    py = lambda v: foot - (foot - top) * v / high
+    out += text("Contributions by month", left - (40 if small else 36), top - (18 if small else 30), 16, t["mute"])
+    for v in range(0, high + 1, step):
+        out += (f'<path d="M{left} {py(v):.1f}H{right}" stroke="{t["line"] if v == 0 else t["grid"]}"/>'
+                + text(f"{v:,}", left - 10, py(v) + 5, 14, t["mute"], "r", "end"))
+    for i in range(len(keys) - 1, -1, -2):
+        out += text(f"{dt.date.fromisoformat(keys[i] + '-01'):%b}", px(i), foot + 24, 14, t["mute"], "r", "middle")
+    line = "M" + "L".join(f"{px(i):.1f} {py(v):.1f}" for i, v in enumerate(values))
+    out += (f'<path class="rise" d="{line}V{foot}H{left}Z" fill="{t["blue"]}" opacity=".22"/>'
+            f'<path class="rise" d="{line}" fill="none" stroke="{t["blue"]}" stroke-width="2.5" stroke-linejoin="round"/>')
+    best = values.index(max(values))
+    out += (f'<circle cx="{px(best):.1f}" cy="{py(values[best]):.1f}" r="5" fill="{t["blue"]}" stroke="{t["glass"]}" stroke-width="2"/>'
+            + halo(t, f"{values[best]:,}", px(best) - 12, py(values[best]) + 5, 18, t["ink"], "b", "end"))
+    css = ("<style>.rise{transform-box:fill-box;transform-origin:bottom;animation:rise 1.2s ease-out backwards}@keyframes rise{from{transform:scaleY(0)}}" + STILL + "</style>")
+    return svg(w, h, escape(f"{user['name']}: " + ", ".join(r[1] for r in rows) + ". Contributions by month: "
+                            + ", ".join(f"{dt.date.fromisoformat(k + '-01'):%B} {v}" for k, v in zip(keys, values))), css + out)
 
 
 def growth(user, t, small=False):
@@ -380,7 +505,8 @@ if __name__ == "__main__":
         user = fetch(sys.argv[1])
     folder = pathlib.Path(sys.argv[-1])
     folder.mkdir(parents=True, exist_ok=True)
-    charts = {"numbers": numbers, "growth": growth, "split": split, "bus": bus_map, "clock": clock, "board": board}
+    charts = {"numbers": numbers, "growth": growth, "split": split, "bus": bus_map, "clock": clock, "board": board,
+              "streak": streak, "month": month, "profile": profile}
     for name, theme in THEMES.items():
         for kind, draw in charts.items():
             (folder / f"{kind}-{name}.svg").write_text(draw(user, theme), encoding="utf-8")
