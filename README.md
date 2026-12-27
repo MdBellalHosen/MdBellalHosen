@@ -45,6 +45,32 @@ I build software for the places around me: the city's buses, a shoe showroom, a 
   </tr>
 </table>
 
+## GitHub activity
+
+<picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/numbers-phone-dark.svg">
+  <source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/numbers-phone-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/numbers-dark.svg">
+  <img src="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/numbers-light.svg" width="100%" alt="My contributions, commits, pull requests and public repositories">
+</picture>
+
+<picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/growth-phone-dark.svg">
+  <source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/growth-phone-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/growth-dark.svg">
+  <img src="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/growth-light.svg" width="100%" alt="Line chart: my contributions adding up over 12 months">
+</picture>
+
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/languages-dark.svg"><img src="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/languages-light.svg" width="404" alt="Pie chart: the languages in my public repositories"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/projects-dark.svg"><img src="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/projects-light.svg" width="404" alt="Bar chart: my commits by project"></picture>
+
+<picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/bus-phone-dark.svg">
+  <source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/bus-phone-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/bus-dark.svg">
+  <img src="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/bus-light.svg" width="100%" alt="My contributions day by day, with a bus calling at each active day">
+</picture>
+
 ## Projects
 
 <table>
@@ -106,13 +132,4 @@ I build software for the places around me: the city's buses, a shoe showroom, a 
 - [Attendify](https://github.com/MdBellalHosen/Attendance_System): attendance for admins, teachers and students, in PHP and MySQL
 - [To-Do List](https://github.com/MdBellalHosen/To-Do-List): tasks with priorities and due dates in a single HTML file ([open it](https://mdbellalhosen.github.io/To-Do-List/))
 
-## On GitHub
-
-<p align="center">
-  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/stats-dark.svg"><img src="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/stats-light.svg" width="49%" alt="My contributions, commits, pull requests and public repositories"></picture>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/languages-dark.svg"><img src="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/languages-light.svg" width="49%" alt="The languages in my public repositories"></picture>
-</p>
-
-<picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/bus-dark.svg"><img src="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/bus-light.svg" width="100%" alt="My contributions over the last year, with a bus calling at each active day"></picture>
-
-<sub>The map at the top is real: 182 Dhaka bus routes from <a href="https://github.com/MdBellalHosen/BusKothay">BusKothay</a>. Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors. The activity pictures redraw themselves every day.</sub>
+<sub>The map at the top is real: 182 Dhaka bus routes from <a href="https://github.com/MdBellalHosen/BusKothay">BusKothay</a>. Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors. The charts redraw themselves every day.</sub>
