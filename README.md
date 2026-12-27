@@ -24,6 +24,19 @@ I build software for the places around me: the city's buses, a shoe showroom, a 
 - 🔭 Building now: [Prime Gallery](https://github.com/MdBellalHosen/prime-gallery-erp) and [Exclusive Solutions ERP](https://github.com/MdBellalHosen/exclusive-solutions-erp)
 - 🗣️ Most of my apps work in both Bangla and English
 
+## Say it in Bangla
+
+Phrases my apps understand, and what each app does with them.
+
+<picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/say-phone-dark.svg">
+  <source media="(max-width: 640px)" srcset="assets/say-phone-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/say-dark.svg">
+  <img src="assets/say-light.svg" width="100%" alt="রমজান finds the bus in BusKothay, however it is spelled. পরশু রাত ৮টায় খেলা saves a match for the day after tomorrow at 8 PM in MoneRakho. An equation followed by সমাধান করো is solved step by step by Mira. টর্চ জ্বালাও switches on the flashlight in ALLEN AI. বিকাশে ৫০০০ টাকা পাঠাও is refused by ALLEN AI, which leaves money, PINs and OTPs to you.">
+</picture>
+
+The code behind them: [BusKothay](https://github.com/MdBellalHosen/BusKothay), [MoneRakho](https://github.com/MdBellalHosen/MoneRakho), [Mira](https://github.com/MdBellalHosen/Ai-Agent), [ALLEN AI](https://github.com/MdBellalHosen/Allen_Ai)
+
 ## Tech stack
 
 <table>
@@ -44,36 +57,6 @@ I build software for the places around me: the city's buses, a shoe showroom, a 
     <td><picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=vitest,docker,githubactions,vercel,git&theme=dark"><img src="https://skillicons.dev/icons?i=vitest,docker,githubactions,vercel,git&theme=light" height="40" alt="Vitest, Docker, GitHub Actions, Vercel, Git"></picture></td>
   </tr>
 </table>
-
-## GitHub activity
-
-<picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/numbers-phone-dark.svg">
-  <source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/numbers-phone-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/numbers-dark.svg">
-  <img src="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/numbers-light.svg" width="100%" alt="My contributions, commits, pull requests and public repositories">
-</picture>
-
-<picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/growth-phone-dark.svg">
-  <source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/growth-phone-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/growth-dark.svg">
-  <img src="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/growth-light.svg" width="100%" alt="Line chart: my contributions adding up over 12 months">
-</picture>
-
-<picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/split-phone-dark.svg">
-  <source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/split-phone-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/split-dark.svg">
-  <img src="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/split-light.svg" width="100%" alt="Pie chart of the languages in my public repositories, and bar chart of my commits by project">
-</picture>
-
-<picture>
-  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/bus-phone-dark.svg">
-  <source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/bus-phone-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/bus-dark.svg">
-  <img src="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/bus-light.svg" width="100%" alt="My contributions day by day, with a bus calling at each active day">
-</picture>
 
 ## Projects
 
@@ -135,5 +118,59 @@ I build software for the places around me: the city's buses, a shoe showroom, a 
 - [PawVerse](https://github.com/MdBellalHosen/pawverse): pet care and marketplace platform in PHP, a course project at East West University
 - [Attendify](https://github.com/MdBellalHosen/Attendance_System): attendance for admins, teachers and students, in PHP and MySQL
 - [To-Do List](https://github.com/MdBellalHosen/To-Do-List): tasks with priorities and due dates in a single HTML file ([open it](https://mdbellalhosen.github.io/To-Do-List/))
+
+## Latest work
+
+<picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/board-phone-dark.svg">
+  <source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/board-phone-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/board-dark.svg">
+  <img src="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/board-light.svg" width="100%" alt="A departure board with the last change in each of my projects">
+</picture>
+
+## GitHub activity
+
+<picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/numbers-phone-dark.svg">
+  <source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/numbers-phone-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/numbers-dark.svg">
+  <img src="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/numbers-light.svg" width="100%" alt="My contributions, commits, pull requests and public repositories">
+</picture>
+
+<picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/growth-phone-dark.svg">
+  <source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/growth-phone-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/growth-dark.svg">
+  <img src="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/growth-light.svg" width="100%" alt="Line chart: my contributions adding up over 12 months">
+</picture>
+
+<picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/split-phone-dark.svg">
+  <source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/split-phone-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/split-dark.svg">
+  <img src="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/split-light.svg" width="100%" alt="Pie chart of the languages in my public repositories, and bar chart of my commits by project">
+</picture>
+
+<picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/bus-phone-dark.svg">
+  <source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/bus-phone-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/bus-dark.svg">
+  <img src="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/bus-light.svg" width="100%" alt="My contributions day by day, with a bus calling at each active day">
+</picture>
+
+<picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/clock-phone-dark.svg">
+  <source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/clock-phone-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/clock-dark.svg">
+  <img src="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/clock-light.svg" width="100%" alt="When I code, by hour and by day of the week, in Dhaka time">
+</picture>
+
+## Let's talk
+
+Have a project in mind, or a question about one of mine? Write in Bangla or English.
+
+- ✉️ [bellalm546@gmail.com](mailto:bellalm546@gmail.com)
+- 💼 [LinkedIn](https://www.linkedin.com/in/allen-ahmed-26618528b/) and [Facebook](https://www.facebook.com/allen.ahmed.989131)
+- 🕗 Dhaka, Bangladesh (GMT+6)
 
 <sub>The map at the top is real: 182 Dhaka bus routes from <a href="https://github.com/MdBellalHosen/BusKothay">BusKothay</a>. Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors. The charts redraw themselves every day.</sub>

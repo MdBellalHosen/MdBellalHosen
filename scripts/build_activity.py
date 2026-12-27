@@ -77,7 +77,7 @@ def headline(message):
     s = re.sub(r"^[a-z]+(\([^)]*\))?!?:\s*", "", s)
     s = re.sub(r"\s*\((#\d+|[A-Z]+-\d+[^)]*)\)$", "", s)
     s = " ".join("".join(c for c in s if c in GLYPHS["r"]).split())
-    if len(s.split()) < 3 or re.match(r"(?i)(merge|revert|initial commit|add files via upload|(update|create|delete) \S+\.\w+$)", s):
+    if len(s.split()) < 3 or re.match(r"(?i)(merge|revert|initial commit|add files via upload|(update|create|delete) \S+\.\w+$|.*\breadme\b)", s):
         return None
     return s[0].upper() + s[1:]
 
