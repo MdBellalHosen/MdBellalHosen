@@ -9,33 +9,41 @@ import json
 import math
 import os
 import pathlib
+import re
 import sys
 import urllib.request
+from html import escape
 
 HERE = pathlib.Path(__file__).parent
 GLYPHS = json.loads((HERE / "glyphs.json").read_text(encoding="utf-8"))
 THEMES = {
     "light": dict(ink="#0b1b33", mute="#59687f", blue="#0a5cff", line="#d1d9e0", grid="#e6eaf0", glass="#ffffff", other="#a3aebd",
                   series=["#0a5cff", "#f47230", "#00b894", "#f2a600", "#ee7fac"], bus="#d92d20",
-                  cells=["#e8edf4", "#b5d0ff", "#6da3ff", "#1f6dff", "#0a3fb0"]),
+                  cells=["#e8edf4", "#b5d0ff", "#6da3ff", "#1f6dff", "#0a3fb0"],
+                  board=("#0b1b33", "#eef3fb", "#9fb0c8", "#ffc447", "#24395c")),
     "dark": dict(ink="#e9eff8", mute="#8b9ab0", blue="#3d9bff", line="#3d444d", grid="#262d38", glass="#0d1117", other="#5d6b80",
                  series=["#3d9bff", "#e76624", "#00a888", "#d28e05", "#e24d8b"], bus="#ff6a5c",
-                 cells=["#1c2533", "#143d70", "#1c62b8", "#3d9bff", "#a9d5ff"]),
+                 cells=["#1c2533", "#143d70", "#1c62b8", "#3d9bff", "#a9d5ff"],
+                 board=("#161f2e", "#eef3fb", "#9fb0c8", "#ffc447", "#2c3a50")),
 }
 # A language keeps its colour when the ranking changes. The five colours and their order are checked for colour blindness.
 SLOTS = {"TypeScript": 0, "HTML": 1, "PHP": 2, "Python": 3, "JavaScript": 4}
 STILL = "@media (prefers-reduced-motion:reduce){*{animation:none!important}}"
 LEVELS = {"NONE": 0, "FIRST_QUARTILE": 1, "SECOND_QUARTILE": 2, "THIRD_QUARTILE": 3, "FOURTH_QUARTILE": 4}
-QUERY = """query($login:String!){user(login:$login){login
+QUERY = """query($login:String!,$id:ID!){user(login:$login){login
   contributionsCollection{totalCommitContributions totalPullRequestContributions
     commitContributionsByRepository(maxRepositories:100){repository{name owner{login}} contributions{totalCount}}
     contributionCalendar{totalContributions weeks{contributionDays{date weekday contributionCount contributionLevel}}}}
   repositories(first:100,ownerAffiliations:OWNER,isFork:false,privacy:PUBLIC){totalCount
-    nodes{name languages(first:20,orderBy:{field:SIZE,direction:DESC}){edges{size node{name color}}}}}}}"""
+    nodes{name languages(first:20,orderBy:{field:SIZE,direction:DESC}){edges{size node{name color}}}
+      defaultBranchRef{target{... on Commit{history(first:100,author:{id:$id}){nodes{message authoredDate}}}}}}}}}"""
+DHAKA = dt.timezone(dt.timedelta(hours=6))
+NAMES = {"prime-gallery-erp": "Prime Gallery", "exclusive-solutions-erp": "Exclusive Solutions", "German-A1": "Deutsch A1", "Ai-Agent": "Mira",
+         "Allen_Ai": "ALLEN AI", "moodcam": "MoodCam", "pawverse": "PawVerse", "Attendance_System": "Attendify", "To-Do-List": "To-Do List"}
 
 
-def fetch(login):
-    body = json.dumps({"query": QUERY, "variables": {"login": login}}).encode()
+def ask(query, **variables):
+    body = json.dumps({"query": query, "variables": variables}).encode()
     req = urllib.request.Request("https://api.github.com/graphql", body, {
         "Authorization": "bearer " + os.environ["GITHUB_TOKEN"], "User-Agent": "profile-activity"})
     with urllib.request.urlopen(req, timeout=30) as r:
@@ -43,6 +51,48 @@ def fetch(login):
     if out.get("errors") or not out["data"]["user"]:
         sys.exit(f"GitHub returned an error: {out.get('errors')}")
     return out["data"]["user"]
+
+
+def fetch(login):
+    me = ask("query($login:String!){user(login:$login){id}}", login=login)
+    return ask(QUERY, login=login, id=me["id"])
+
+
+def history(user):
+    """(repository, commit message, time in Dhaka) for my commits, newest first. This profile's own repository is left out."""
+    rows = []
+    for repo in user["repositories"]["nodes"]:
+        branch = repo.get("defaultBranchRef")
+        if branch and repo["name"] != user["login"]:
+            rows += [(repo["name"], c["message"], dt.datetime.fromisoformat(c["authoredDate"].replace("Z", "+00:00")).astimezone(DHAKA))
+                     for c in branch["target"]["history"]["nodes"]]
+    return sorted(rows, key=lambda r: r[2], reverse=True)
+
+
+def headline(message):
+    """The first line of a commit message as a plain sentence, or None when it says too little to show."""
+    s = message.split("\n")[0].strip()
+    if re.match(r"(docs|test|chore|ci|style|build)(\([^)]*\))?!?:", s):
+        return None
+    s = re.sub(r"^[a-z]+(\([^)]*\))?!?:\s*", "", s)
+    s = re.sub(r"\s*\((#\d+|[A-Z]+-\d+[^)]*)\)$", "", s)
+    s = " ".join("".join(c for c in s if c in GLYPHS["r"]).split())
+    if len(s.split()) < 3 or re.match(r"(?i)(merge|revert|initial commit|add files via upload|(update|create|delete) \S+\.\w+$)", s):
+        return None
+    return s[0].upper() + s[1:]
+
+
+def wide(s, size, style="r"):
+    return sum(GLYPHS[style][c][0] for c in s) * size / 1000
+
+
+def fit(s, size, room):
+    """Cuts at a word when the line is longer than the room."""
+    if wide(s, size) <= room:
+        return s
+    while s and wide(s + "…", size) > room:
+        s = s.rpartition(" ")[0]
+    return s.rstrip(" ,.:;") + "…"
 
 
 def text(s, x, y, size, fill, style="r", anchor="start"):
@@ -202,6 +252,74 @@ def split(user, t, small=False):
                pie + bars.replace("<svg ", f'<svg x="{x}" y="{y}" ', 1))
 
 
+def board(user, t, small=False):
+    """A departure board: the latest change in each of my projects, newest first."""
+    latest = {}
+    for repo, message, when in history(user):
+        line = headline(message)
+        if line and repo not in latest:
+            latest[repo] = (line, when)
+    rows = list(latest.items())[:6]
+    w, step, top = (420, 74, 70) if small else (860, 46, 74)
+    h = top + len(rows) * step + (6 if small else 12)
+    panel, ink, mute, sign, rule = t["board"]
+    out = f'<rect width="{w}" height="{h}" rx="6" fill="{panel}"/>' + text("Latest departures", 24, 42, 22, ink, "b")
+    if not small:
+        out += text("The last change in each project", w - 24, 42, 16, mute, "r", "end")
+    for i, (repo, (line, when)) in enumerate(rows):
+        y, name, day = top + i * step, NAMES.get(repo, repo), f"{when.day} {when:%b}"
+        out += f'<path d="M24 {y - 6}H{w - 24}" stroke="{rule}"/><g class="row" style="animation-delay:{i * .12:.2f}s">'
+        if small:
+            out += (text(name, 24, y + 22, 18, sign, "b") + text(day, w - 24, y + 22, 16, mute, "r", "end")
+                    + text(fit(line, 16, w - 48), 24, y + 48, 16, ink))
+        else:
+            out += (text(day, 24, y + 23, 17, mute) + text(fit(name, 18, 190), 100, y + 23, 18, sign, "b")
+                    + text(fit(line, 17, w - 24 - 306), 306, y + 23, 17, ink))
+        out += "</g>"
+    css = ("<style>.row{transform-box:fill-box;transform-origin:top;animation:flip .5s ease-out backwards}"
+           "@keyframes flip{from{transform:scaleY(0)}}" + STILL + "</style>")
+    return svg(w, h, escape("The last change in each project: " + ". ".join(
+        f"{NAMES.get(repo, repo)}, {when.day} {when:%B}: {line}" for repo, (line, when) in rows)), css + out)
+
+
+def clock(user, t, small=False):
+    """A 24-hour dial and the days of the week: when my commits are made, in Dhaka time."""
+    times = [when for _, _, when in history(user)]
+    hours, days = [0] * 24, [0] * 7
+    for when in times:
+        hours[when.hour] += 1
+        days[(when.weekday() + 1) % 7] += 1
+    w, h, cx, cy = (424, 548, 212, 176) if small else (860, 300, 180, 172)
+    r0, r1 = 30, 88
+    say = lambda k: f"{k % 12 or 12} {'AM' if k < 12 else 'PM'}"
+    names = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"]
+    top = hours.index(max(hours))
+    out = card(w, h, t, "When I code, in Dhaka time")
+    spot = lambda r, a: (cx + r * math.sin(math.radians(a)), cy - r * math.cos(math.radians(a)))
+    for k, n in enumerate(hours):
+        a0, a1 = k * 15 + 1.6, k * 15 + 13.4
+        for r, fill, cls in ((r1, t["grid"], ""), (r0 + (r1 - r0) * n / max(max(hours), 1), t["blue"], ' class="hour"')):
+            if r > r0 + .5:
+                (ax, ay), (bx, by), (ex, ey), (fx, fy) = spot(r0, a0), spot(r, a0), spot(r, a1), spot(r0, a1)
+                out += (f'<path{cls} d="M{ax:.1f} {ay:.1f}L{bx:.1f} {by:.1f}A{r:.1f} {r:.1f} 0 0 1 {ex:.1f} {ey:.1f}'
+                        f'L{fx:.1f} {fy:.1f}A{r0} {r0} 0 0 0 {ax:.1f} {ay:.1f}Z" fill="{fill}"/>')
+    out += (text("Midnight", cx, cy - r1 - 10, 15, t["mute"], "r", "middle") + text("Noon", cx, cy + r1 + 21, 15, t["mute"], "r", "middle")
+            + text("6 AM", cx + r1 + 10, cy + 5, 15, t["mute"]) + text("6 PM", cx - r1 - 10, cy + 5, 15, t["mute"], "r", "end"))
+    x0, base, tall, gap = (28, 500, 110, 55) if small else (396, 232, 96, 62)
+    out += (text(f"Busiest hour: {say(top)} to {say((top + 1) % 24)}", x0, base - tall - (68 if small else 62), 18, t["ink"], "b")
+            + text(f"From {len(times):,} commits in my public projects", x0, base - tall - (44 if small else 38), 16, t["mute"]))
+    for i, n in enumerate(days):
+        x, high = x0 + i * gap, max(tall * n / max(max(days), 1), 3)
+        out += (f'<path class="day" d="M{x} {base}v-{high - 4 if high > 4 else 0:.1f}q0-4 4-4h{gap - 26}q4 0 4 4v{high - 4 if high > 4 else 0:.1f}z" fill="{t["blue"]}"/>'
+                + text(f"{n}", x + (gap - 18) / 2, base - high - 8, 15, t["ink"], "b", "middle")
+                + text(names[i], x + (gap - 18) / 2, base + 22, 15, t["mute"], "r", "middle"))
+    out += f'<path d="M{x0} {base}H{x0 + 6 * gap + gap - 18}" stroke="{t["line"]}"/>'
+    css = (f"<style>.hour{{transform-origin:{cx}px {cy}px;animation:open 1.2s ease-out backwards}}@keyframes open{{from{{transform:scale(.3)}}}}"
+           ".day{transform-box:fill-box;transform-origin:bottom;animation:up 1s ease-out backwards}@keyframes up{from{transform:scaleY(0)}}" + STILL + "</style>")
+    return svg(w, h, f"When I code, in Dhaka time. The busiest hour is {say(top)} to {say((top + 1) % 24)}. Commits by day: "
+                     + ", ".join(f"{a} {b}" for a, b in zip(names, days)), css + out)
+
+
 def bus_map(user, t, small=False):
     """A year of contributions as a street grid. A bus calls at every active day, in date order."""
     weeks = calendar(user)["weeks"][-26:] if small else calendar(user)["weeks"]
@@ -262,7 +380,7 @@ if __name__ == "__main__":
         user = fetch(sys.argv[1])
     folder = pathlib.Path(sys.argv[-1])
     folder.mkdir(parents=True, exist_ok=True)
-    charts = {"numbers": numbers, "growth": growth, "split": split, "bus": bus_map}
+    charts = {"numbers": numbers, "growth": growth, "split": split, "bus": bus_map, "clock": clock, "board": board}
     for name, theme in THEMES.items():
         for kind, draw in charts.items():
             (folder / f"{kind}-{name}.svg").write_text(draw(user, theme), encoding="utf-8")
