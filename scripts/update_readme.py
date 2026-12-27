@@ -97,7 +97,7 @@ def hidden(user, repo):
 
 
 def tiles(names, codes, line):
-    base = f"https://skillicons.dev/icons?i={','.join(codes)}&theme="
+    base = f"https://skillicons.dev/icons?i={'%2C'.join(codes)}&theme="  # GitHub cuts a srcset address at a plain comma
     return (f'<p align="center"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="{base}dark&perline=6">'
             f'<source media="(max-width: 640px)" srcset="{base}light&perline=6"><source media="(prefers-color-scheme: dark)" srcset="{base}dark&perline={line}">'
             f'<img src="{base}light&perline={line}" alt="{escape(", ".join(names))}"></picture></p>')
