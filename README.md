@@ -4,7 +4,7 @@
 </picture>
 
 <p>
-  <picture><source media="(prefers-color-scheme: dark)" srcset="assets/typing-dark.svg"><img src="assets/typing-light.svg" width="100%" alt="Full stack developer in Dhaka. Next.js on the web, FastAPI on the server. Kotlin and Flutter on the phone. Software that speaks Bangla and English."></picture>
+  <picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="assets/typing-phone-dark.svg"><source media="(max-width: 640px)" srcset="assets/typing-phone-light.svg"><source media="(prefers-color-scheme: dark)" srcset="assets/typing-dark.svg"><img src="assets/typing-light.svg" width="100%" alt="Full stack developer in Dhaka. Next.js on the web, FastAPI on the server. Kotlin and Flutter on the phone. Software that speaks Bangla and English."></picture>
 </p>
 
 <p>
@@ -13,6 +13,17 @@
   <a href="mailto:bellalm546@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/button-email-dark.svg"><img src="assets/button-email-light.svg" height="40" alt="Email me"></picture></a>&nbsp;
   <a href="https://www.linkedin.com/in/allen-ahmed-26618528b/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/button-linkedin-dark.svg"><img src="assets/button-linkedin-light.svg" height="40" alt="LinkedIn"></picture></a>&nbsp;
   <a href="https://www.facebook.com/allen.ahmed.989131"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/button-facebook-dark.svg"><img src="assets/button-facebook-light.svg" height="40" alt="Facebook"></picture></a>
+</p>
+
+<p>
+  <b>Jump to:</b>
+  <a href="#-tech-stack-and-expertise">Tech stack</a> |
+  <a href="#-projects">Projects</a> |
+  <a href="#-project-route">Project route</a> |
+  <a href="#-latest-work">Latest work</a> |
+  <a href="#-github-analytics">Analytics</a> |
+  <a href="#-achievements-and-contributions">Achievements</a> |
+  <a href="#-lets-talk">Contact</a>
 </p>
 
 ## 👋 About me
@@ -47,41 +58,57 @@
 
 <br clear="both">
 
-## 🛠️ Tech stack and expertise
+## 🧰 Tech stack and expertise
 
 ### 🎨 Frontend
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=ts,js,react,nextjs,tailwind,vite,html,css,threejs&theme=dark"><img src="https://skillicons.dev/icons?i=ts,js,react,nextjs,tailwind,vite,html,css,threejs&theme=light" height="44" alt="TypeScript, JavaScript, React, Next.js, Tailwind CSS, Vite, HTML, CSS, Three.js"></picture></p>
-
-**Core:** TypeScript, JavaScript, React, Next.js<br>
-**Styling and UI:** Tailwind CSS, Radix UI, Motion, Three.js<br>
-**Two languages:** Bangla and English interfaces with next-intl
+<!-- auto:logos-frontend -->
+<p align="center"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=ts,js,react,nextjs,tailwind,vite,html,css,threejs,svg&theme=dark&perline=6"><source media="(max-width: 640px)" srcset="https://skillicons.dev/icons?i=ts,js,react,nextjs,tailwind,vite,html,css,threejs,svg&theme=light&perline=6"><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=ts,js,react,nextjs,tailwind,vite,html,css,threejs,svg&theme=dark&perline=10"><img src="https://skillicons.dev/icons?i=ts,js,react,nextjs,tailwind,vite,html,css,threejs,svg&theme=light&perline=10" alt="TypeScript, JavaScript, React, Next.js, Tailwind CSS, Vite, HTML, CSS, Three.js, SVG"></picture></p>
+<p align="center"><img src="https://img.shields.io/badge/Radix_UI-242938?style=for-the-badge&logo=radixui&logoColor=ffffff" height="28" alt="Radix UI">
+<img src="https://img.shields.io/badge/Motion-242938?style=for-the-badge&logo=framer&logoColor=4db8ff" height="28" alt="Motion">
+<img src="https://img.shields.io/badge/Lucide-242938?style=for-the-badge&logo=lucide&logoColor=f56565" height="28" alt="Lucide">
+<img src="https://img.shields.io/badge/MapLibre-242938?style=for-the-badge&logo=maplibre&logoColor=5aa9ff" height="28" alt="MapLibre">
+<img src="https://img.shields.io/badge/Chart.js-242938?style=for-the-badge&logo=chartdotjs&logoColor=ff6384" height="28" alt="Chart.js"></p>
+<!-- /auto:logos-frontend -->
 
 ### ⚙️ Backend and data
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=py,fastapi,nodejs,php,postgres,mysql,prisma,supabase,redis&theme=dark"><img src="https://skillicons.dev/icons?i=py,fastapi,nodejs,php,postgres,mysql,prisma,supabase,redis&theme=light" height="44" alt="Python, FastAPI, Node.js, PHP, PostgreSQL, MySQL, Prisma, Supabase, Redis"></picture></p>
-
-**Servers:** FastAPI, Next.js on Node.js, PHP<br>
-**Databases:** PostgreSQL, MySQL, Supabase, Redis<br>
-**Data and login:** Prisma, Zod, Better Auth with passkeys
+<!-- auto:logos-backend -->
+<p align="center"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=py,fastapi,nodejs,php,postgres,mysql,prisma,supabase,redis,sklearn&theme=dark&perline=6"><source media="(max-width: 640px)" srcset="https://skillicons.dev/icons?i=py,fastapi,nodejs,php,postgres,mysql,prisma,supabase,redis,sklearn&theme=light&perline=6"><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=py,fastapi,nodejs,php,postgres,mysql,prisma,supabase,redis,sklearn&theme=dark&perline=10"><img src="https://skillicons.dev/icons?i=py,fastapi,nodejs,php,postgres,mysql,prisma,supabase,redis,sklearn&theme=light&perline=10" alt="Python, FastAPI, Node.js, PHP, PostgreSQL, MySQL, Prisma, Supabase, Redis, scikit-learn"></picture></p>
+<p align="center"><img src="https://img.shields.io/badge/Zod-242938?style=for-the-badge&logo=zod&logoColor=6b9bff" height="28" alt="Zod">
+<img src="https://img.shields.io/badge/Pydantic-242938?style=for-the-badge&logo=pydantic&logoColor=ff4f9a" height="28" alt="Pydantic">
+<img src="https://img.shields.io/badge/Better_Auth-242938?style=for-the-badge&logo=betterauth&logoColor=ffffff" height="28" alt="Better Auth">
+<img src="https://img.shields.io/badge/NumPy-242938?style=for-the-badge&logo=numpy&logoColor=4dabcf" height="28" alt="NumPy"></p>
+<!-- /auto:logos-backend -->
 
 ### 📱 Mobile
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=kotlin,flutter,dart&theme=dark"><img src="https://skillicons.dev/icons?i=kotlin,flutter,dart&theme=light" height="44" alt="Kotlin, Flutter, Dart"></picture></p>
-
-**Android:** Kotlin, Flutter<br>
-**On the Home Screen:** web apps that install on iPhone and Android, with push notifications
+<!-- auto:logos-mobile -->
+<p align="center"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=kotlin,flutter,dart,gradle&theme=dark&perline=6"><source media="(max-width: 640px)" srcset="https://skillicons.dev/icons?i=kotlin,flutter,dart,gradle&theme=light&perline=6"><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=kotlin,flutter,dart,gradle&theme=dark&perline=10"><img src="https://skillicons.dev/icons?i=kotlin,flutter,dart,gradle&theme=light&perline=10" alt="Kotlin, Flutter, Dart, Gradle"></picture></p>
+<p align="center"><img src="https://img.shields.io/badge/Android-242938?style=for-the-badge&logo=android&logoColor=3ddc84" height="28" alt="Android">
+<img src="https://img.shields.io/badge/Capacitor-242938?style=for-the-badge&logo=capacitor&logoColor=53b9ff" height="28" alt="Capacitor">
+<img src="https://img.shields.io/badge/PWA-242938?style=for-the-badge&logo=pwa&logoColor=a78bfa" height="28" alt="PWA"></p>
+<!-- /auto:logos-mobile -->
 
 ### 🔧 Testing, DevOps and tools
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=git,github,githubactions,docker,vercel,vitest&theme=dark"><img src="https://skillicons.dev/icons?i=git,github,githubactions,docker,vercel,vitest&theme=light" height="44" alt="Git, GitHub, GitHub Actions, Docker, Vercel, Vitest"></picture></p>
-
-**Tests:** Vitest, Playwright, pytest<br>
-**Delivery:** GitHub Actions, Docker, Vercel, Render
+<!-- auto:logos-devops -->
+<p align="center"><picture><source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=git,github,githubactions,docker,vercel,vitest,npm,pnpm,bash,md&theme=dark&perline=6"><source media="(max-width: 640px)" srcset="https://skillicons.dev/icons?i=git,github,githubactions,docker,vercel,vitest,npm,pnpm,bash,md&theme=light&perline=6"><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=git,github,githubactions,docker,vercel,vitest,npm,pnpm,bash,md&theme=dark&perline=10"><img src="https://skillicons.dev/icons?i=git,github,githubactions,docker,vercel,vitest,npm,pnpm,bash,md&theme=light&perline=10" alt="Git, GitHub, GitHub Actions, Docker, Vercel, Vitest, npm, pnpm, Bash, Markdown"></picture></p>
+<p align="center"><img src="https://img.shields.io/badge/Playwright-242938?style=for-the-badge" height="28" alt="Playwright">
+<img src="https://img.shields.io/badge/pytest-242938?style=for-the-badge&logo=pytest&logoColor=41b2e0" height="28" alt="pytest">
+<img src="https://img.shields.io/badge/ESLint-242938?style=for-the-badge&logo=eslint&logoColor=8080f2" height="28" alt="ESLint">
+<img src="https://img.shields.io/badge/Ruff-242938?style=for-the-badge&logo=ruff&logoColor=d7ff64" height="28" alt="Ruff">
+<img src="https://img.shields.io/badge/Render-242938?style=for-the-badge&logo=render&logoColor=ffffff" height="28" alt="Render"></p>
+<!-- /auto:logos-devops -->
 
 ### 📊 Currently exploring
 
-**AI and voice:** Gemini, Groq, Ollama, offline speech with Vosk<br>
+<!-- auto:logos-exploring -->
+<p align="center"><img src="https://img.shields.io/badge/Google_Gemini-242938?style=for-the-badge&logo=googlegemini&logoColor=8ab4f8" height="28" alt="Google Gemini">
+<img src="https://img.shields.io/badge/Ollama-242938?style=for-the-badge&logo=ollama&logoColor=ffffff" height="28" alt="Ollama"></p>
+<!-- /auto:logos-exploring -->
+
+**AI and voice:** Gemini, Groq and Ollama models, offline speech with Vosk<br>
 **Machine learning:** scikit-learn for spotting bus rides, face-api for reading expressions
 
 ## 🚀 Projects
@@ -137,13 +164,56 @@
   </tr>
 </table>
 
-### More projects
+### 🗂️ More projects
 
-- [ALLEN AI](https://github.com/MdBellalHosen/Allen_Ai): voice control for an Android phone, in Flutter, Kotlin and FastAPI
-- [MoodCam](https://github.com/MdBellalHosen/moodcam): reads facial expressions in the browser, and the video never leaves your device ([open it](https://face-detction.vercel.app))
-- [PawVerse](https://github.com/MdBellalHosen/pawverse): pet care and marketplace platform in PHP, a course project at East West University
-- [Attendify](https://github.com/MdBellalHosen/Attendance_System): attendance for admins, teachers and students, in PHP and MySQL
-- [To-Do List](https://github.com/MdBellalHosen/To-Do-List): tasks with priorities and due dates in a single HTML file ([open it](https://mdbellalhosen.github.io/To-Do-List/))
+<!-- auto:projects -->
+<table>
+  <tr>
+    <td><picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=flutter&theme=dark"><img src="https://skillicons.dev/icons?i=flutter&theme=light" width="36" alt="flutter"></picture></td>
+    <td><a href="https://github.com/MdBellalHosen/Allen_Ai"><b>ALLEN AI</b></a></td>
+    <td>Voice control for an Android phone, in Flutter, Kotlin and FastAPI.</td>
+  </tr>
+  <tr>
+    <td><picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=ts&theme=dark"><img src="https://skillicons.dev/icons?i=ts&theme=light" width="36" alt="ts"></picture></td>
+    <td><a href="https://github.com/MdBellalHosen/moodcam"><b>MoodCam</b></a></td>
+    <td>Reads facial expressions in the browser, and the video never leaves your device. <a href="https://face-detction.vercel.app">Open it</a></td>
+  </tr>
+  <tr>
+    <td><picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=php&theme=dark"><img src="https://skillicons.dev/icons?i=php&theme=light" width="36" alt="php"></picture></td>
+    <td><a href="https://github.com/MdBellalHosen/pawverse"><b>PawVerse</b></a></td>
+    <td>Pet care and marketplace platform, a course project at East West University.</td>
+  </tr>
+  <tr>
+    <td><picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=html&theme=dark"><img src="https://skillicons.dev/icons?i=html&theme=light" width="36" alt="html"></picture></td>
+    <td><a href="https://github.com/MdBellalHosen/Attendance_Sheet"><b>MatchPulse</b></a></td>
+    <td>Monthly attendance tracker with CSV export.</td>
+  </tr>
+  <tr>
+    <td><picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=html&theme=dark"><img src="https://skillicons.dev/icons?i=html&theme=light" width="36" alt="html"></picture></td>
+    <td><a href="https://github.com/MdBellalHosen/PlanBoard-Calendar-Project"><b>PlanBoard</b></a></td>
+    <td>Shared monthly calendar with admin and viewer roles.</td>
+  </tr>
+  <tr>
+    <td><picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=php&theme=dark"><img src="https://skillicons.dev/icons?i=php&theme=light" width="36" alt="php"></picture></td>
+    <td><a href="https://github.com/MdBellalHosen/Attendance_System"><b>Attendify</b></a></td>
+    <td>Attendance for admins, teachers and students, with QR codes.</td>
+  </tr>
+  <tr>
+    <td><picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=threejs&theme=dark"><img src="https://skillicons.dev/icons?i=threejs&theme=light" width="36" alt="threejs"></picture></td>
+    <td><a href="https://github.com/MdBellalHosen/Portfolio"><b>Portfolio</b></a></td>
+    <td>My portfolio and resume, with a 3D opening scene. <a href="https://mdbellalhosen.github.io/Portfolio/">Open it</a></td>
+  </tr>
+</table>
+<!-- /auto:projects -->
+
+## 🚉 Project route
+
+<picture>
+  <source media="(max-width: 640px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/route-phone-dark.svg">
+  <source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/route-phone-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/route-dark.svg">
+  <img src="https://raw.githubusercontent.com/MdBellalHosen/MdBellalHosen/output/route-light.svg" width="100%" alt="My projects as stops on a bus route, in the order I started them">
+</picture>
 
 ## 🚏 Latest work
 
@@ -245,4 +315,4 @@ Have a project in mind, or a question about one of mine? Write in Bangla or Engl
   <img src="assets/road-light.svg" width="100%" alt="Thanks for stopping by. Next stop: your idea">
 </picture>
 
-<sub>The map at the top is real: 182 Dhaka bus routes from <a href="https://github.com/MdBellalHosen/BusKothay">BusKothay</a>. Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors. The charts redraw themselves every day.</sub>
+<sub>The map at the top is real: 182 Dhaka bus routes from <a href="https://github.com/MdBellalHosen/BusKothay">BusKothay</a>. Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors. The charts, logos and project list update themselves every day.</sub>
