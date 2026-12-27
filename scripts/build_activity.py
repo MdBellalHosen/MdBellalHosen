@@ -139,7 +139,7 @@ def growth(user, t, small=False):
                      f"with {days[best]['contributionCount']}", css + out)
 
 
-def languages(user, t, small=False):
+def languages(user, t):
     """Pie chart: how the code in the public repositories splits by language."""
     size = {}
     for repo in user["repositories"]["nodes"]:
@@ -173,7 +173,7 @@ def languages(user, t, small=False):
                css + card(w, h, t, "Languages in my code") + out)
 
 
-def projects(user, t, small=False):
+def projects(user, t):
     """Bar chart: commits in each of the user's own repositories, last 12 months."""
     rows = [(r["repository"]["name"], r["contributions"]["totalCount"])
             for r in user["contributionsCollection"]["commitContributionsByRepository"]
@@ -192,6 +192,14 @@ def projects(user, t, small=False):
     css = ("<style>.bar{transform-box:fill-box;transform-origin:left;animation:bar 1s ease-out backwards}"
            "@keyframes bar{from{transform:scaleX(0)}}" + STILL + "</style>")
     return svg(w, h, "Bar chart of commits by project, last 12 months: " + ", ".join(f"{a} {b}" for a, b in rows), css + out)
+
+
+def split(user, t, small=False):
+    """The pie and the bars in one picture: side by side, or one above the other on a phone."""
+    pie, bars = languages(user, t), projects(user, t)
+    w, h, x, y = (424, 610, 0, 310) if small else (860, 300, 436, 0)
+    return svg(w, h, "A pie chart of languages and a bar chart of commits by project",
+               pie + bars.replace("<svg ", f'<svg x="{x}" y="{y}" ', 1))
 
 
 def bus_map(user, t, small=False):
@@ -254,11 +262,9 @@ if __name__ == "__main__":
         user = fetch(sys.argv[1])
     folder = pathlib.Path(sys.argv[-1])
     folder.mkdir(parents=True, exist_ok=True)
-    wide = {"numbers": numbers, "growth": growth, "bus": bus_map}  # these also get a phone version
-    half = {"languages": languages, "projects": projects}
+    charts = {"numbers": numbers, "growth": growth, "split": split, "bus": bus_map}
     for name, theme in THEMES.items():
-        for kind, draw in {**wide, **half}.items():
+        for kind, draw in charts.items():
             (folder / f"{kind}-{name}.svg").write_text(draw(user, theme), encoding="utf-8")
-        for kind, draw in wide.items():
             (folder / f"{kind}-phone-{name}.svg").write_text(draw(user, theme, True), encoding="utf-8")
     print("Drew", ", ".join(sorted(f.name for f in folder.glob("*.svg"))))
