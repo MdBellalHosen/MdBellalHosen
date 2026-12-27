@@ -25,23 +25,23 @@ I'm a full stack developer in Dhaka and a CSE student at East West University. I
       <h3>MoneRakho</h3>
       <p>A personal calendar that installs on an iPhone and reminds you one to two days ahead. Type "Kalke 5 tay dentist" and it fills in the date.</p>
       <p>Next.js, TypeScript, PostgreSQL</p>
-      <p>Built, not live yet. <a href="https://github.com/MdBellalHosen/MoneRakho">Read the code</a></p>
+      <p>Live, with a private login. <a href="https://github.com/MdBellalHosen/MoneRakho">Read the code</a></p>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://github.com/MdBellalHosen/Prime_Gallery_EPR"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/prime-gallery-dark.svg"><img src="assets/prime-gallery-light.svg" width="100%" alt="Shoe sizes 39 to 45 drawn as stacks of boxes, with size 42 sold out"></picture></a>
+      <a href="https://github.com/MdBellalHosen/prime-gallery-erp"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/prime-gallery-dark.svg"><img src="assets/prime-gallery-light.svg" width="100%" alt="Shoe sizes 39 to 45 drawn as stacks of boxes, with size 42 sold out"></picture></a>
       <h3>Prime Gallery ERP and POS</h3>
       <p>Billing and stock for a shoe showroom. Every size of every colour has its own count, shown as boxes on a shelf, so a sold-out size is easy to spot.</p>
       <p>Next.js, TypeScript, Prisma</p>
-      <p>In development. <a href="https://github.com/MdBellalHosen/Prime_Gallery_EPR">Read the code</a></p>
+      <p>In development. <a href="https://github.com/MdBellalHosen/prime-gallery-erp">Read the code</a></p>
     </td>
     <td width="50%" valign="top">
-      <a href="https://github.com/MdBellalHosen/-Exclusive-Solutions-ERP"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/exclusive-erp-dark.svg"><img src="assets/exclusive-erp-light.svg" width="100%" alt="Debit and credit columns that add up to the same total"></picture></a>
+      <a href="https://github.com/MdBellalHosen/exclusive-solutions-erp"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/exclusive-erp-dark.svg"><img src="assets/exclusive-erp-light.svg" width="100%" alt="Debit and credit columns that add up to the same total"></picture></a>
       <h3>Exclusive Solutions ERP</h3>
       <p>Double-entry accounts for a solar company in Dhaka: vouchers with approval, VAT invoices, and profit and loss for each project.</p>
       <p>Next.js, TypeScript, PostgreSQL</p>
-      <p>Phase 1 in testing. <a href="https://github.com/MdBellalHosen/-Exclusive-Solutions-ERP">Read the code</a></p>
+      <p>Phase 1 in testing. <a href="https://github.com/MdBellalHosen/exclusive-solutions-erp">Read the code</a></p>
     </td>
   </tr>
   <tr>
@@ -65,8 +65,8 @@ I'm a full stack developer in Dhaka and a CSE student at East West University. I
 ### More projects
 
 - [ALLEN AI](https://github.com/MdBellalHosen/Allen_Ai): voice control for an Android phone, in Flutter, Kotlin and FastAPI
-- [MoodCam](https://github.com/MdBellalHosen/face_detction): reads facial expressions in the browser, and the video never leaves your device ([open it](https://face-detction.vercel.app))
-- [PawVerse](https://github.com/MdBellalHosen/Smart-Pet-Healthcare-Marketplace-Platform): pet care and marketplace platform in PHP, a course project at East West University
+- [MoodCam](https://github.com/MdBellalHosen/moodcam): reads facial expressions in the browser, and the video never leaves your device ([open it](https://face-detction.vercel.app))
+- [PawVerse](https://github.com/MdBellalHosen/pawverse): pet care and marketplace platform in PHP, a course project at East West University
 - [Attendify](https://github.com/MdBellalHosen/Attendance_System): attendance for admins, teachers and students, in PHP and MySQL
 - [To-Do List](https://github.com/MdBellalHosen/To-Do-List): tasks with priorities and due dates in a single HTML file ([open it](https://mdbellalhosen.github.io/To-Do-List/))
 
