@@ -35,12 +35,20 @@ QUERY = """query($login:String!,$id:ID!){user(login:$login){login name createdAt
     commitContributionsByRepository(maxRepositories:100){repository{name owner{login}} contributions{totalCount}}
     contributionCalendar{totalContributions weeks{contributionDays{date weekday contributionCount contributionLevel}}}}
   repositories(first:100,ownerAffiliations:OWNER,isFork:false,privacy:PUBLIC){totalCount
-    nodes{name languages(first:20,orderBy:{field:SIZE,direction:DESC}){edges{size node{name color}}}
+    nodes{name createdAt repositoryTopics(first:20){nodes{topic{name}}} languages(first:20,orderBy:{field:SIZE,direction:DESC}){edges{size node{name color}}}
       defaultBranchRef{target{... on Commit{history(first:100,author:{id:$id}){nodes{message authoredDate}}}}}}}}}"""
 EMAIL = "bellalm546@gmail.com"
 DHAKA = dt.timezone(dt.timedelta(hours=6))
 NAMES = {"prime-gallery-erp": "Prime Gallery", "exclusive-solutions-erp": "Exclusive Solutions", "German-A1": "Deutsch A1", "Ai-Agent": "Mira",
-         "Allen_Ai": "ALLEN AI", "moodcam": "MoodCam", "pawverse": "PawVerse", "Attendance_System": "Attendify", "To-Do-List": "To-Do List"}
+         "Allen_Ai": "ALLEN AI", "moodcam": "MoodCam", "pawverse": "PawVerse", "Attendance_System": "Attendify", "To-Do-List": "To-Do List",
+         "Attendance_Sheet": "MatchPulse", "PlanBoard-Calendar-Project": "PlanBoard", "QuantumPuzzle": "Quantum Puzzle"}
+HIDE = {"Pet-Management"}  # an early upload of PawVerse
+
+
+def title(repo):
+    """A repository's name as people read it: my own spelling, or the name with spaces."""
+    words = NAMES.get(repo) or " ".join(repo.replace("-", " ").replace("_", " ").split())
+    return words[:1].upper() + words[1:]
 
 
 def ask(query, **variables):
@@ -87,12 +95,15 @@ def wide(s, size, style="r"):
     return sum(GLYPHS[style][c][0] for c in s) * size / 1000
 
 
-def fit(s, size, room):
+def fit(s, size, room, style="r"):
     """Cuts at a word when the line is longer than the room."""
-    if wide(s, size) <= room:
+    s = "".join(c for c in s if c in GLYPHS[style])
+    if wide(s, size, style) <= room:
         return s
-    while s and wide(s + "…", size) > room:
+    while " " in s and wide(s + "…", size, style) > room:
         s = s.rpartition(" ")[0]
+    while s and wide(s + "…", size, style) > room:
+        s = s[:-1]
     return s.rstrip(" ,.:;") + "…"
 
 
@@ -359,8 +370,7 @@ def projects(user, t):
     out = card(w, h, t, "Commits by project")
     for i, (name, n) in enumerate(rows):
         y, long = 72 + i * 35, max((w - 24 - 40 - x0) * n / most, 5)
-        label = name if len(name) <= 24 else name[:23] + "."
-        out += (text(label, x0 - 12, y + 14, 15, t["ink"], "r", "end")
+        out += (text(fit(name, 15, x0 - 28), x0 - 12, y + 14, 15, t["ink"], "r", "end")
                 + f'<path class="bar" style="animation-delay:{i * .08:.2f}s" d="M{x0} {y}h{long - 4:.1f}q4 0 4 4v10q0 4-4 4h-{long - 4:.1f}z" fill="{t["blue"]}"/>'
                 + text(f"{n:,}", x0 + long + 8, y + 14.5, 16, t["ink"], "b"))
     out += f'<path d="M{x0} 64V{72 + len(rows) * 35 - 9}" stroke="{t["line"]}"/>'
@@ -392,19 +402,69 @@ def board(user, t, small=False):
     if not small:
         out += text("The last change in each project", w - 24, 42, 16, mute, "r", "end")
     for i, (repo, (line, when)) in enumerate(rows):
-        y, name, day = top + i * step, NAMES.get(repo, repo), f"{when.day} {when:%b}"
+        y, name, day = top + i * step, title(repo), f"{when.day} {when:%b}"
         out += f'<path d="M24 {y - 6}H{w - 24}" stroke="{rule}"/><g class="row" style="animation-delay:{i * .12:.2f}s">'
         if small:
-            out += (text(name, 24, y + 22, 18, sign, "b") + text(day, w - 24, y + 22, 16, mute, "r", "end")
+            out += (text(fit(name, 18, 280, "b"), 24, y + 22, 18, sign, "b") + text(day, w - 24, y + 22, 16, mute, "r", "end")
                     + text(fit(line, 16, w - 48), 24, y + 48, 16, ink))
         else:
-            out += (text(day, 24, y + 23, 17, mute) + text(fit(name, 18, 190), 100, y + 23, 18, sign, "b")
+            out += (text(day, 24, y + 23, 17, mute) + text(fit(name, 18, 190, "b"), 100, y + 23, 18, sign, "b")
                     + text(fit(line, 17, w - 24 - 306), 306, y + 23, 17, ink))
         out += "</g>"
     css = ("<style>.row{transform-box:fill-box;transform-origin:top;animation:flip .5s ease-out backwards}"
            "@keyframes flip{from{transform:scaleY(0)}}" + STILL + "</style>")
     return svg(w, h, escape("The last change in each project: " + ". ".join(
-        f"{NAMES.get(repo, repo)}, {when.day} {when:%B}: {line}" for repo, (line, when) in rows)), css + out)
+        f"{title(repo)}, {when.day} {when:%B}: {line}" for repo, (line, when) in rows)), css + out)
+
+
+def route(user, t, small=False):
+    """My projects as stops on one bus route, in the order I started them. A new repository adds a stop."""
+    repos = [r for r in user["repositories"]["nodes"] if r["name"] != user["login"] and r["name"] not in HIDE
+             and "hide" not in {n["topic"]["name"] for n in r["repositoryTopics"]["nodes"]}]
+    repos = sorted(repos, key=lambda r: r["createdAt"])
+    stops = [(title(r["name"]), dt.datetime.fromisoformat(r["createdAt"].replace("Z", "+00:00")).astimezone(DHAKA)) for r in repos]
+    per, w, step, size, note, edge = (3, 420, 92, 12.5, 12, 18) if small else (5, 860, 104, 16, 14, 32)
+    side = (w - 2 * edge) / per  # the line turns round in the strip at each edge
+    rows = math.ceil((len(stops) + 1) / per)
+    top = 96 if small else 100
+    h = top + (rows - 1) * step + 70
+    spot = lambda i: (edge + side * ((i % per if (i // per) % 2 == 0 else per - 1 - i % per) + .5), top + (i // per) * step)
+    out = card(w, h, t, "Project route")
+    if not small:
+        out += text("Every new project adds a stop", w - 24, 40, 16, t["mute"], "r", "end")
+
+    def path(a, b):
+        d = "M%g %g" % spot(a)
+        for i in range(a + 1, b + 1):
+            (x0, y0), (x, y) = spot(i - 1), spot(i)
+            if y == y0:
+                d += f"L{x:g} {y:g}"
+            else:  # turn round at the end of the row
+                out_x = w - edge / 2 if x0 > w / 2 else edge / 2
+                bend = 14 if out_x > x0 else -14
+                d += (f"L{out_x - bend:g} {y0:g}Q{out_x:g} {y0:g} {out_x:g} {y0 + 14:g}V{y - 14:g}Q{out_x:g} {y:g} {out_x - bend:g} {y:g}L{x:g} {y:g}")
+        return d
+
+    last = len(stops) - 1
+    if last < 0:
+        return svg(w, h, "Project route", out)
+    out += (f'<path d="{path(last, last + 1)}" fill="none" stroke="{t["other"]}" stroke-width="5" stroke-dasharray="1 11" stroke-linecap="round"/>'
+            f'<path d="{path(0, last)}" fill="none" stroke="{t["blue"]}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>')
+    for i, (name, when) in enumerate(stops):
+        x, y = spot(i)
+        out += (f'<circle cx="{x:g}" cy="{y:g}" r="8" fill="{t["blue"] if i == last else t["glass"]}" stroke="{t["blue"]}" stroke-width="4"/>'
+                + halo(t, fit(name, size, side - 3, "b"), x, y + 29, size, t["ink"], "b", "middle")
+                + halo(t, f"{when:%b} {when.year}", x, y + 47, note, t["mute"], "r", "middle"))
+    x, y = spot(last + 1)
+    out += (f'<circle cx="{x:g}" cy="{y:g}" r="8" fill="{t["glass"]}" stroke="{t["other"]}" stroke-width="3" stroke-dasharray="4 3"/>'
+            + halo(t, "Next project", x, y + 29, size, t["mute"], "r", "middle"))
+    seconds = max(len(stops) * 1.4, 10)
+    out += (f'<g class="bus"><rect x="-15" y="-8" width="30" height="16" rx="4" fill="{t["bus"]}" stroke="{t["glass"]}" stroke-width="2"/>'
+            f'<rect x="8" y="-5" width="3.5" height="10" rx="1" fill="{t["glass"]}"/><path d="M-10-4.5H4M-10 4.5H4" stroke="{t["glass"]}" stroke-width="1.8" stroke-dasharray="3 1.6"/></g>')
+    css = (f'<style>.bus{{display:none}}@supports (offset-path:path("M0 0L1 1")){{.bus{{display:inline;offset-path:path("{path(0, last)}");'
+           f'animation:go {seconds:g}s ease-in-out infinite alternate}}}}@keyframes go{{0%,4%{{offset-distance:0%}}94%,100%{{offset-distance:100%}}}}'
+           '@media (prefers-reduced-motion:reduce){.bus{animation:none;offset-distance:100%}}</style>')
+    return svg(w, h, escape("My projects in the order I started them: " + ", ".join(f"{n} ({d:%b} {d.year})" for n, d in stops)), css + out)
 
 
 def clock(user, t, small=False):
@@ -506,7 +566,7 @@ if __name__ == "__main__":
     folder = pathlib.Path(sys.argv[-1])
     folder.mkdir(parents=True, exist_ok=True)
     charts = {"numbers": numbers, "growth": growth, "split": split, "bus": bus_map, "clock": clock, "board": board,
-              "streak": streak, "month": month, "profile": profile}
+              "streak": streak, "month": month, "profile": profile, "route": route}
     for name, theme in THEMES.items():
         for kind, draw in charts.items():
             (folder / f"{kind}-{name}.svg").write_text(draw(user, theme), encoding="utf-8")

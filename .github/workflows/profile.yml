@@ -1,6 +1,6 @@
-# Redraws the activity pictures once a day and keeps them on the "output" branch,
-# so the main branch's history stays clean.
-name: Update profile pictures
+# Once a day: redraws the pictures (kept on the "output" branch, so the main branch's history stays clean)
+# and adds new public projects and tools to README.md. To run it now: Actions, Update profile, Run workflow.
+name: Update profile
 
 on:
   schedule:
@@ -36,3 +36,14 @@ jobs:
           git add .
           git commit -q -m "Update profile pictures"
           git push -q --force "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" output
+      - name: Add new projects and tools to the README
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git pull -q --rebase origin main
+          python3 scripts/update_readme.py "$GITHUB_REPOSITORY_OWNER"
+          if git diff --quiet README.md; then echo "Nothing new"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Add new projects and tools to the profile" README.md
+          git push -q origin HEAD:main
