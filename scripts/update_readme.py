@@ -138,7 +138,7 @@ def table(user, today):
         home = (r["homepageUrl"] or "").strip()
         live = f' <a href="{escape(home)}">Open it</a>' if re.match(r"https?://[^\s\"<>]+$", home) else ""
         base = f"https://skillicons.dev/icons?i={logo}&theme="
-        rows.append(f'  <tr>\n    <td><picture><source media="(prefers-color-scheme: dark)" srcset="{base}dark"><img src="{base}light" width="36" alt="{logo}"></picture></td>\n'
+        rows.append(f'  <tr>\n    <td width="62"><picture><source media="(prefers-color-scheme: dark)" srcset="{base}dark"><img src="{base}light" width="36" alt="{logo}"></picture></td>\n'
                     f'    <td><a href="https://github.com/{user["login"]}/{r["name"]}"><b>{escape(title(r["name"]))}</b></a>{new}</td>\n'
                     f'    <td>{escape(text.rstrip("."), quote=False)}.{live}</td>\n  </tr>')
     return "<table>\n" + "\n".join(rows) + "\n</table>"

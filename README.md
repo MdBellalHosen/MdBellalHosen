@@ -169,42 +169,42 @@
 <!-- auto:projects -->
 <table>
   <tr>
-    <td><picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=flutter&theme=dark"><img src="https://skillicons.dev/icons?i=flutter&theme=light" width="36" alt="flutter"></picture></td>
+    <td width="62"><picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=flutter&theme=dark"><img src="https://skillicons.dev/icons?i=flutter&theme=light" width="36" alt="flutter"></picture></td>
     <td><a href="https://github.com/MdBellalHosen/Allen_Ai"><b>ALLEN AI</b></a></td>
     <td>Voice control for an Android phone, in Flutter, Kotlin and FastAPI.</td>
   </tr>
   <tr>
-    <td><picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=ts&theme=dark"><img src="https://skillicons.dev/icons?i=ts&theme=light" width="36" alt="ts"></picture></td>
+    <td width="62"><picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=ts&theme=dark"><img src="https://skillicons.dev/icons?i=ts&theme=light" width="36" alt="ts"></picture></td>
     <td><a href="https://github.com/MdBellalHosen/moodcam"><b>MoodCam</b></a></td>
     <td>Reads facial expressions in the browser, and the video never leaves your device. <a href="https://face-detction.vercel.app">Open it</a></td>
   </tr>
   <tr>
-    <td><picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=html&theme=dark"><img src="https://skillicons.dev/icons?i=html&theme=light" width="36" alt="html"></picture></td>
+    <td width="62"><picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=html&theme=dark"><img src="https://skillicons.dev/icons?i=html&theme=light" width="36" alt="html"></picture></td>
     <td><a href="https://github.com/MdBellalHosen/To-Do-List"><b>To-Do List</b></a></td>
     <td>Tasks with priorities and due dates, in a single HTML file. <a href="https://mdbellalhosen.github.io/To-Do-List/">Open it</a></td>
   </tr>
   <tr>
-    <td><picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=php&theme=dark"><img src="https://skillicons.dev/icons?i=php&theme=light" width="36" alt="php"></picture></td>
+    <td width="62"><picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=php&theme=dark"><img src="https://skillicons.dev/icons?i=php&theme=light" width="36" alt="php"></picture></td>
     <td><a href="https://github.com/MdBellalHosen/pawverse"><b>PawVerse</b></a></td>
     <td>Pet care and marketplace platform, a course project at East West University.</td>
   </tr>
   <tr>
-    <td><picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=html&theme=dark"><img src="https://skillicons.dev/icons?i=html&theme=light" width="36" alt="html"></picture></td>
+    <td width="62"><picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=html&theme=dark"><img src="https://skillicons.dev/icons?i=html&theme=light" width="36" alt="html"></picture></td>
     <td><a href="https://github.com/MdBellalHosen/Attendance_Sheet"><b>MatchPulse</b></a></td>
     <td>Monthly attendance tracker with CSV export.</td>
   </tr>
   <tr>
-    <td><picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=html&theme=dark"><img src="https://skillicons.dev/icons?i=html&theme=light" width="36" alt="html"></picture></td>
+    <td width="62"><picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=html&theme=dark"><img src="https://skillicons.dev/icons?i=html&theme=light" width="36" alt="html"></picture></td>
     <td><a href="https://github.com/MdBellalHosen/PlanBoard-Calendar-Project"><b>PlanBoard</b></a></td>
     <td>Shared monthly calendar with admin and viewer roles.</td>
   </tr>
   <tr>
-    <td><picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=php&theme=dark"><img src="https://skillicons.dev/icons?i=php&theme=light" width="36" alt="php"></picture></td>
+    <td width="62"><picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=php&theme=dark"><img src="https://skillicons.dev/icons?i=php&theme=light" width="36" alt="php"></picture></td>
     <td><a href="https://github.com/MdBellalHosen/Attendance_System"><b>Attendify</b></a></td>
     <td>Attendance for admins, teachers and students, with QR codes.</td>
   </tr>
   <tr>
-    <td><picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=threejs&theme=dark"><img src="https://skillicons.dev/icons?i=threejs&theme=light" width="36" alt="threejs"></picture></td>
+    <td width="62"><picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=threejs&theme=dark"><img src="https://skillicons.dev/icons?i=threejs&theme=light" width="36" alt="threejs"></picture></td>
     <td><a href="https://github.com/MdBellalHosen/Portfolio"><b>Portfolio</b></a></td>
     <td>My portfolio and resume, with a 3D opening scene. <a href="https://mdbellalhosen.github.io/Portfolio/">Open it</a></td>
   </tr>
