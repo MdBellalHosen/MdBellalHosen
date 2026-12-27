@@ -10,7 +10,9 @@
 <p>
   <a href="https://mdbellalhosen.github.io/Portfolio/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/button-portfolio-dark.svg"><img src="assets/button-portfolio-light.svg" height="40" alt="Portfolio"></picture></a>&nbsp;
   <a href="https://mdbellalhosen.github.io/Portfolio/resume.html"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/button-resume-dark.svg"><img src="assets/button-resume-light.svg" height="40" alt="Resume"></picture></a>&nbsp;
-  <a href="mailto:bellalm546@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/button-email-dark.svg"><img src="assets/button-email-light.svg" height="40" alt="Email me"></picture></a>
+  <a href="mailto:bellalm546@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/button-email-dark.svg"><img src="assets/button-email-light.svg" height="40" alt="Email me"></picture></a>&nbsp;
+  <a href="https://www.linkedin.com/in/allen-ahmed-26618528b/"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/button-linkedin-dark.svg"><img src="assets/button-linkedin-light.svg" height="40" alt="LinkedIn"></picture></a>&nbsp;
+  <a href="https://www.facebook.com/allen.ahmed.989131"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/button-facebook-dark.svg"><img src="assets/button-facebook-light.svg" height="40" alt="Facebook"></picture></a>
 </p>
 
 ## About me
