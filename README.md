@@ -68,7 +68,8 @@
 <img src="https://img.shields.io/badge/Motion-242938?style=for-the-badge&logo=framer&logoColor=4db8ff" height="28" alt="Motion">
 <img src="https://img.shields.io/badge/Lucide-242938?style=for-the-badge&logo=lucide&logoColor=f56565" height="28" alt="Lucide">
 <img src="https://img.shields.io/badge/MapLibre-242938?style=for-the-badge&logo=maplibre&logoColor=5aa9ff" height="28" alt="MapLibre">
-<img src="https://img.shields.io/badge/Chart.js-242938?style=for-the-badge&logo=chartdotjs&logoColor=ff6384" height="28" alt="Chart.js"></p>
+<img src="https://img.shields.io/badge/Chart.js-242938?style=for-the-badge&logo=chartdotjs&logoColor=ff6384" height="28" alt="Chart.js">
+<img src="https://img.shields.io/badge/shadcn%2Fui-242938?style=for-the-badge&logo=shadcnui&logoColor=ffffff" height="28" alt="shadcn/ui"></p>
 <!-- /auto:logos-frontend -->
 
 ### ⚙️ Backend and data
@@ -168,6 +169,11 @@
 
 <!-- auto:projects -->
 <table>
+  <tr>
+    <td width="62"><picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=ts&theme=dark"><img src="https://skillicons.dev/icons?i=ts&theme=light" width="36" alt="ts"></picture></td>
+    <td><a href="https://github.com/MdBellalHosen/Amar-Desk"><b>Amar Desk</b></a> 🆕</td>
+    <td>My private all-in-one desk for passwords, documents, money, attendance, tasks and AI chat.</td>
+  </tr>
   <tr>
     <td width="62"><picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=flutter&theme=dark"><img src="https://skillicons.dev/icons?i=flutter&theme=light" width="36" alt="flutter"></picture></td>
     <td><a href="https://github.com/MdBellalHosen/Allen_Ai"><b>ALLEN AI</b></a></td>
