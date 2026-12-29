@@ -172,7 +172,7 @@
   <tr>
     <td width="62"><picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=ts&theme=dark"><img src="https://skillicons.dev/icons?i=ts&theme=light" width="36" alt="ts"></picture></td>
     <td><a href="https://github.com/MdBellalHosen/Amar-Desk"><b>Amar Desk</b></a> 🆕</td>
-    <td>My private all-in-one desk for passwords, documents, money, attendance, tasks and AI chat.</td>
+    <td>My private all-in-one desk for passwords, documents, money, attendance, tasks and AI chat. <a href="https://amar-desk.vercel.app">Open it</a></td>
   </tr>
   <tr>
     <td width="62"><picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=flutter&theme=dark"><img src="https://skillicons.dev/icons?i=flutter&theme=light" width="36" alt="flutter"></picture></td>
