@@ -79,7 +79,8 @@
 <p align="center"><img src="https://img.shields.io/badge/Zod-242938?style=for-the-badge&logo=zod&logoColor=6b9bff" height="28" alt="Zod">
 <img src="https://img.shields.io/badge/Pydantic-242938?style=for-the-badge&logo=pydantic&logoColor=ff4f9a" height="28" alt="Pydantic">
 <img src="https://img.shields.io/badge/Better_Auth-242938?style=for-the-badge&logo=betterauth&logoColor=ffffff" height="28" alt="Better Auth">
-<img src="https://img.shields.io/badge/NumPy-242938?style=for-the-badge&logo=numpy&logoColor=4dabcf" height="28" alt="NumPy"></p>
+<img src="https://img.shields.io/badge/NumPy-242938?style=for-the-badge&logo=numpy&logoColor=4dabcf" height="28" alt="NumPy">
+<img src="https://img.shields.io/badge/Drizzle-242938?style=for-the-badge&logo=drizzle&logoColor=c5f74f" height="28" alt="Drizzle"></p>
 <!-- /auto:logos-backend -->
 
 ### 📱 Mobile
@@ -169,6 +170,11 @@
 
 <!-- auto:projects -->
 <table>
+  <tr>
+    <td width="62"><picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=ts&theme=dark"><img src="https://skillicons.dev/icons?i=ts&theme=light" width="36" alt="ts"></picture></td>
+    <td><a href="https://github.com/MdBellalHosen/Managerium"><b>Managerium</b></a> 🆕</td>
+    <td>Internal ERP for Click Craze Technologies: accounts, sales, purchase, inventory, VAT, HR &amp; payroll, projects, service, assets, POS and production in one system. Built with Next.js, TypeScript and PostgreSQL. Status: planning.</td>
+  </tr>
   <tr>
     <td width="62"><picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=ts&theme=dark"><img src="https://skillicons.dev/icons?i=ts&theme=light" width="36" alt="ts"></picture></td>
     <td><a href="https://github.com/MdBellalHosen/Amar-Desk"><b>Amar Desk</b></a> 🆕</td>
