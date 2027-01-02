@@ -172,8 +172,8 @@
 <table>
   <tr>
     <td width="62"><picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=ts&theme=dark"><img src="https://skillicons.dev/icons?i=ts&theme=light" width="36" alt="ts"></picture></td>
-    <td><a href="https://github.com/MdBellalHosen/Managerium"><b>Managerium</b></a> 🆕</td>
-    <td>Internal ERP for Click Craze Technologies: accounts, sales, purchase, inventory, VAT, HR &amp; payroll, projects, service, assets, POS and production in one system. Built with Next.js, TypeScript and PostgreSQL. Status: planning.</td>
+    <td><a href="https://github.com/MdBellalHosen/Dhap-90"><b>Dhap 90</b></a> 🆕</td>
+    <td>A 90-day IELTS prep web app for Bangla speakers, from zero to advanced. Daily lessons, four-part mock tests with estimated band scores, grammar, English-Bangla vocabulary and an AI tutor. Built with Next.js, Neon and Gemini. In development.</td>
   </tr>
   <tr>
     <td width="62"><picture><source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=ts&theme=dark"><img src="https://skillicons.dev/icons?i=ts&theme=light" width="36" alt="ts"></picture></td>
